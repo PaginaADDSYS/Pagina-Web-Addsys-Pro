@@ -4441,4 +4441,118 @@ Para instalaciones domiciliarias, el Reglamento de Instalaciones Domiciliarias d
 Para una planta existente, una buena primera evaluación es revisar el esquema hidráulico, las señales de terreno, las alarmas disponibles y el comportamiento ante fallas. En ADDSYS abordamos estas decisiones en conjunto con el diseño hidráulico, el tablero eléctrico y las necesidades de operación y mantenimiento.`,
 },
 
+{
+  id: 15,
+  categoria: "ADDSYS Insights",
+  titulo: "¿Cómo se diseña y autoriza un sistema particular de agua potable por camión aljibe?",
+  tituloSEO: "Agua potable por camión aljibe: diseño y permisos en Chile",
+  resumen: "Cómo diseñar, aprobar y operar un sistema particular de agua potable abastecido por camión aljibe en Chile. Requisitos del proveedor y controles del propietario.",
+  imagen: "/img_pub_15.jpg",
+  fecha: "29 de noviembre de 2026",
+  fechaISO: "2026-11-29",
+  fechaPublicacionISO: "2026-11-29T19:02:22-03:00",
+  tiempoLectura: "7 min de lectura",
+  destacada: false,
+  fuentes: [
+    {
+      titulo: "Decreto Supremo N.º 41, regulación sanitaria del suministro por camiones aljibe — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=1114794",
+    },
+    {
+      titulo: "Decreto Supremo N.º 735, reglamento de los servicios de agua destinados al consumo humano — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=197226",
+    },
+    {
+      titulo: "Trámite de autorización sanitaria para suministro mediante camiones aljibe — ChileAtiende",
+      url: "https://www.chileatiende.gob.cl/fichas/2944/1/pdf",
+    },
+    {
+      titulo: "Aprobación de proyectos particulares de agua potable — ChileAtiende",
+      url: "https://www.chileatiende.gob.cl/fichas/16614/1/pdf",
+    },
+    {
+      titulo: "Autorización de funcionamiento de sistemas particulares de agua potable — ChileAtiende",
+      url: "https://www.chileatiende.gob.cl/fichas/16932/1/pdf",
+    },
+    {
+      titulo: "Manual de soluciones sanitarias para vivienda, sección sobre sistemas sin fuente propia — Gobierno de Santiago y FOSIS",
+      url: "https://www.gobiernosantiago.cl/wp-content/uploads/2026/04/MANUAL-FOSIS-RE-SOLUCION-SANITARIA_compress.pdf",
+    },
+  ],
+  articulosRelacionados: [7, 13],
+  contenido: `Un inmueble sin conexión a la red pública puede recibir agua potable de un proveedor autorizado y distribuirla desde su propio estanque. La provisión por camión y la instalación del inmueble tienen sus propias autorizaciones sanitarias. El **Decreto Supremo N.º 41** regula la provisión por camión aljibe. El **Decreto Supremo N.º 735** exige que la **SEREMI de Salud** apruebe el proyecto del sistema particular de agua potable y autorice la obra antes de que entre en servicio. El proveedor controla el agua al entregarla y el responsable del inmueble controla la calidad en su red.
+
+## ¿Qué requisitos debe cumplir el proveedor del camión aljibe?
+
+### ¿De dónde puede provenir el agua?
+
+El agua distribuida debe provenir de una empresa sanitaria o de otro sistema con autorización sanitaria, según el artículo 11. La elección de la fuente es la primera decisión del proyecto, porque condiciona los puntos de llenado disponibles, las distancias y la frecuencia de viajes. Conviene confirmar que la fuente pueda suministrar el volumen requerido en los horarios de operación previstos.
+
+El reglamento de los servicios de agua destinados al consumo humano establece requisitos generales de calidad. Para el transporte en camiones aljibe, el Decreto N.º 41 fija además un rango específico de cloro libre residual durante el llenado y la entrega.
+
+### ¿Qué condiciones debe cumplir el camión?
+
+Durante la distribución, el camión debe destinarse exclusivamente al suministro de agua potable. Su estanque debe ser hermético, mantenerse en buen estado, carecer de filtraciones y desinfectarse antes de iniciar la operación. Los artículos 4 a 6 exigen proteger el agua contra contaminantes en el llenado, el transporte y el traspaso en el punto de distribución.
+
+En terreno, conviene revisar el estado de las mangueras y sus uniones antes de conectar la descarga, mantener protegidos los extremos y evitar el contacto de esos elementos con superficies sucias. Cuando la entrega se hace a un estanque de acumulación, la capacidad útil y las condiciones de recepción forman parte de los antecedentes del sistema. Planificar la limpieza y proteger el depósito durante su uso ayuda a conservar la calidad después de la entrega.
+
+### ¿Cómo se controla la calidad durante la ruta?
+
+El artículo 7 exige que el vehículo cuente con un equipo para medir **cloro libre residual**. La concentración debe estar entre **0,5 y 2,0 mg/L** al llenar el estanque y también al entregar el agua. El operador debe llevar a bordo el registro de estas mediciones y mantenerlo disponible para la autoridad sanitaria.
+
+El artículo 8 establece que el registro incluya la fuente de abastecimiento, la fecha, las localidades atendidas, el número de personas abastecidas por localidad y el resultado y la hora de las mediciones. Si un valor queda fuera del rango exigido, corresponde resolver la desviación según el procedimiento sanitario aplicable antes de distribuir el agua.
+
+La medición de cloro es un control operativo. También se requieren análisis de calidad. El artículo 12 establece un **control bacteriológico semestral** y un **control fisicoquímico anual** a cargo del responsable del sistema de provisión por camión aljibe. Sus resultados se remiten a la autoridad sanitaria dentro de 30 días desde su obtención.
+
+### ¿Qué se presenta para autorizar el suministro por camión?
+
+La solicitud se presenta ante la SEREMI de Salud correspondiente. El artículo 14 exige que el expediente describa el sistema y su responsable. Entre los antecedentes técnicos se incluyen:
+
+- **Cobertura y ruta.** Sector, población, puntos de distribución y plano con las vías de acceso y rutas previstas.
+- **Abastecimiento y frecuencia.** Fuentes de agua, número de camiones y frecuencia necesaria para cubrir la dotación.
+- **Equipos y almacenamiento.** Identificación de vehículos, documentación de circulación y revisión técnica al día, y especificaciones de los estanques que utilice el servicio.
+
+El responsable y el operador deben recibir la capacitación prevista en el artículo 10 antes de iniciar sus labores. La ficha de ChileAtiende reúne los antecedentes del trámite y el acceso a la plataforma de la autoridad sanitaria.
+
+### Ejemplo de planificación de una ruta
+
+El artículo 13 establece una dotación general de al menos **100 litros diarios por persona**, con excepciones calificadas por la autoridad sanitaria. Para **80 personas**, aplicar esa dotación da **8.000 litros al día**. Una cisterna que puede entregar 8.000 litros útiles cubriría ese volumen en un viaje, siempre que exista capacidad de recepción y se pueda ejecutar la ruta en los tiempos previstos.
+
+Ese cálculo da un punto de partida. Para definir un plan de operación conviene incorporar tiempos de llenado y descarga, accesibilidad del recorrido, reserva en el punto de entrega y un esquema de respaldo ante averías o cierres de camino.
+
+### ¿Qué cambia durante una emergencia sanitaria?
+
+El artículo 15 exime temporalmente de la autorización prevista en el artículo 2 cuando existe una **emergencia sanitaria formalmente declarada** en los términos del Código Sanitario. Durante esa excepción se mantienen las exigencias del artículo 7 sobre cloro libre residual y la obligación de llevar a bordo los antecedentes del artículo 8.
+
+## ¿Cómo se diseña el sistema particular de agua potable del inmueble?
+
+El proyectista debe resolver cómo asegurar cantidad, calidad y continuidad desde el punto de descarga hasta la última llave. Los artículos 19 y 22 del Decreto N.º 735 establecen que la autoridad sanitaria determina la dotación media y el volumen de almacenamiento para cada caso. El artículo 19 también considera un 50% adicional sobre la demanda media para los días de consumo máximo.
+
+- **Demanda y reparto.** Identifica cuántas personas se abastecerán y cuáles serán los usos y consumos máximos. Define con el proveedor autorizado el volumen por entrega y el mayor intervalo previsto entre recargas. Incluye una reserva para atrasos, fallas del camión o problemas de acceso.
+- **Descarga y estanque.** Ubica un punto de descarga señalizado y accesible, con conexión protegida y una solución para evitar el retorno de agua. Prevé un estanque apto para agua potable, con tapa, ventilación con rejilla y accesos protegidos. Proyecta un rebalse protegido y una descarga de limpieza que evite conexiones directas con el alcantarillado. Considera el espacio necesario para inspeccionar y limpiar el depósito.
+- **Distribución y desinfección.** Calcula el caudal de punta y la presión requerida en la red para seleccionar la bomba cuando haga falta. Prevé aviso de nivel bajo y protección contra marcha en seco. Define cómo se mantendrá el desinfectante residual en la red y si se requiere dosificación en el inmueble. Deja puntos accesibles para medir a la salida del estanque y en un punto representativo de la red, como la llave más alejada.
+
+**Ejemplo de volumen útil.** Si la demanda de diseño es de 4 m³ diarios, el despacho llega cada 48 horas y se prevé un día adicional de reserva, el cálculo da **12 m³ útiles**. El volumen nominal del estanque debe considerar también el agua que queda bajo el nivel mínimo de bombeo y el espacio libre superior. El programa de entregas debe permitir recuperar la reserva y renovar el agua almacenada.
+
+## ¿Cómo se aprueba el proyecto y se autoriza la obra?
+
+**Primero, aprobación del proyecto.** El proyectista inscrito presenta el expediente en SEREMI en Línea. ChileAtiende indica que debe incluir la acreditación del dominio, el certificado de factibilidad negativa que corresponda, la memoria técnica y los planos. Para un sistema sin fuente propia, se debe documentar de dónde vendrá el agua y adjuntar la resolución sanitaria del proveedor de aljibe. La memoria debe explicar el dimensionamiento, la descarga, el almacenamiento, la desinfección y la distribución. Conviene confirmar con la SEREMI los antecedentes específicos del suministro, como la frecuencia y el volumen comprometido por entrega.
+
+**Después, autorización de funcionamiento.** Con la obra ejecutada, el proyectista solicita la autorización a la SEREMI y acompaña la resolución de aprobación y los planos aprobados. El artículo 6 del Decreto N.º 735 regula la calidad bacteriológica para autorizar el funcionamiento. Cuando el inmueble recibe agua ya potable, se debe confirmar con la SEREMI qué análisis presentar y de qué punto, pues la ficha general de ChileAtiende incluye análisis de agua cruda. Antes de suministrar agua para consumo humano, la obra debe contar con la autorización de funcionamiento.
+
+## ¿Qué controles debe hacer el propietario durante la operación?
+
+El titular debe organizar el autocontrol del inmueble. El administrador del servicio responde ante la autoridad sanitaria por la operación y mantención del sistema, según el artículo 27 del Decreto N.º 735. Si el dueño delega la administración, conviene dejar identificado quién realiza los controles, recibe resultados y actúa ante desviaciones.
+
+- **Calidad del agua en la red.** Los artículos 10 y 15 exigen mantener desinfectante activo de forma permanente y controlar la calidad de la red. Con cloración, la regla general es mantener entre **0,2 y 2,0 mg/L de cloro libre residual** en la red, conforme a las condiciones y tolerancias del artículo 10. El control bacteriológico es obligatorio y el agua debe cumplir los requisitos de turbiedad, coliformes y ausencia de *E. coli* que establece el reglamento. Confirma con la SEREMI la frecuencia, los puntos de muestreo, los análisis fisicoquímicos aplicables y cómo reportar, conforme a la normativa y a la resolución sanitaria del proyecto.
+- **Estanque e instalaciones anexas.** El artículo 23 bis exige inspeccionarlos **al menos cada tres meses** y limpiar y desinfectar **al menos una vez al año**. La limpieza y desinfección deben adelantarse si aparecen lodos, cuerpos extraños u otras impurezas que puedan afectar la potabilidad.
+- **Registro y respuesta.** Como práctica operativa, anota la fecha, el proveedor, el origen y el volumen de cada entrega. Guarda el dato del cloro medido al descargar, las mediciones de la red, los informes de laboratorio y las mantenciones. Si el autocontrol detecta contaminación bacteriológica, el artículo 18 exige que el administrador investigue de inmediato la causa y actúe para eliminarla.
+
+## ¿Quién fiscaliza el sistema cuando ya está funcionando?
+
+La **SEREMI de Salud de la región donde se encuentra el inmueble** verifica las condiciones sanitarias, vigila la operación y fiscaliza el cumplimiento del Decreto N.º 735 y de las resoluciones del sistema. Puede tomar sus propias muestras y, si detecta contaminación, exigir que se elimine la causa e imponer las medidas sanitarias que correspondan. El responsable del inmueble realiza su autocontrol y tiene disponibles los registros de operación para la autoridad.
+
+En **ADDSYS** podemos ayudarte a resolver el abastecimiento de agua potable en propiedades donde no hay un servicio de distribución disponible. Evaluamos las fuentes de suministro, la demanda y las condiciones del inmueble para diseñar la solución particular más adecuada para cada caso, de acuerdo con las exigencias sanitarias aplicables.`,
+},
+
 ];
