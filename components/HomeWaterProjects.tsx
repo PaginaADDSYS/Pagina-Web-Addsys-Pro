@@ -35,7 +35,7 @@ export default function HomeWaterProjects() {
   return (
     <section
       aria-label="Obras de agua potable y aguas servidas"
-      className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center"
+      className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center lg:self-start"
     >
       <div className="grid grid-cols-2 gap-3" role="group" aria-label="Elegir obra">
         {homeWaterProjects.map((project) => (

@@ -265,21 +265,23 @@ export default function AddsysWeb() {
         ref={heroSection}
         className="scroll-mt-35 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] bg-white"
       >
-        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-8 px-5 py-9 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:py-16">
-          <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end">
-            <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950">
-              Ingeniería sanitaria para mejorar la infraestructura que ya tienes
+        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-8 px-5 py-9 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
+          <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
+            <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 lg:text-[clamp(2.125rem,3.55vw,3rem)]">
+              <span className="lg:block">Ingeniería sanitaria para</span>{" "}
+              <span className="lg:block">mejorar la infraestructura</span>{" "}
+              <span className="lg:block">que ya tienes</span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
               Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Cuando hace falta ampliar o construir, también diseñamos y ejecutamos la solución.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 lg:mt-5">
               <a
                 href="#contacto"
                 onClick={selectDiagnostic}
-                className="inline-flex min-h-12 items-center rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:text-base"
+                className="inline-flex min-h-12 items-center rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:text-base lg:px-4"
               >
                 Cuéntanos qué está fallando
               </a>
@@ -287,7 +289,7 @@ export default function AddsysWeb() {
                 href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-xl border border-green-500 bg-green-500 px-5 py-3 text-sm font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:text-base"
+                className="inline-flex min-h-12 items-center rounded-xl border border-green-500 bg-green-500 px-5 py-3 text-sm font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:text-base lg:px-4"
               >
                 Hablar por WhatsApp
               </a>
@@ -296,7 +298,7 @@ export default function AddsysWeb() {
 
           <HomeWaterProjects />
 
-          <dl className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-4 text-slate-900 sm:gap-4 sm:px-5 md:col-start-1 md:row-start-2">
+          <dl className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-4 text-slate-900 sm:gap-4 sm:px-5 md:col-start-1 md:row-start-2 lg:py-3">
             <div>
               <dt className="text-xs text-slate-600 sm:text-sm">Trayectoria</dt>
               <dd className="mt-1 text-sm font-semibold sm:text-base">8 años</dd>
