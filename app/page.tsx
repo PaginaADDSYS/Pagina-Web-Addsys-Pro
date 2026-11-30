@@ -16,8 +16,10 @@ export default function AddsysWeb() {
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
   const contactSection = useRef<HTMLElement>(null);
+  const insightsSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
   const [contactInView, setContactInView] = useState(false);
+  const [insightsInView, setInsightsInView] = useState(false);
   const [selectedService, setSelectedService] = useState("");
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -27,16 +29,19 @@ export default function AddsysWeb() {
   useEffect(() => {
     const hero = heroSection.current;
     const contact = contactSection.current;
+    const insights = insightsSection.current;
     if (!hero || !contact) return;
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === hero) setHeroInView(entry.isIntersecting);
         if (entry.target === contact) setContactInView(entry.isIntersecting);
+        if (entry.target === insights) setInsightsInView(entry.isIntersecting);
       }
     });
     observer.observe(hero);
     observer.observe(contact);
+    if (insights) observer.observe(insights);
     return () => observer.disconnect();
   }, []);
 
@@ -764,7 +769,7 @@ export default function AddsysWeb() {
 
       <SanitaryApproach onConsult={selectDiagnostic} />
 
-      <ADDSYSInsights />
+      <ADDSYSInsights sectionRef={insightsSection} />
 
       {/* CONTACTO */}
       <section
@@ -894,7 +899,7 @@ export default function AddsysWeb() {
         href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView ? "max-md:invisible" : ""}`}
+        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView || insightsInView ? "max-md:invisible" : ""}`}
       >
         WhatsApp
       </a>
