@@ -15,6 +15,10 @@ export default function ContactForm({
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
+  function clearConfirmation() {
+    if (status === "success") setStatus("idle");
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
@@ -50,7 +54,14 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-1 md:gap-4 lg:grid-cols-2 lg:gap-y-3">
+    <form
+      onSubmit={submit}
+      onChange={clearConfirmation}
+      onFocus={(event) => {
+        if (event.target.matches("input, select, textarea")) clearConfirmation();
+      }}
+      className="grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-1 md:gap-4 lg:grid-cols-2 lg:gap-y-3"
+    >
       <div className="grid min-w-0 gap-1.5">
         <label htmlFor="contact-name" className="text-sm font-medium">Nombre</label>
         <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass + " px-3 md:px-4"} />
