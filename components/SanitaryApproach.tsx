@@ -23,9 +23,13 @@ const steps = [
 
 export default function SanitaryApproach({ onConsult }: { onConsult: () => void }) {
   return (
-    <section id="enfoque" aria-labelledby="enfoque-titulo" className="scroll-mt-24 py-14 sm:py-20">
+    <div className="py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        <div className="grid gap-8 rounded-3xl bg-slate-900 p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-x-16 lg:p-12">
+        <section
+          id="enfoque"
+          aria-labelledby="enfoque-titulo"
+          className="grid scroll-mt-24 gap-8 rounded-3xl bg-slate-900 p-6 text-white sm:p-10 lg:grid-cols-2 lg:gap-x-16 lg:p-12"
+        >
           <div>
             <h2 id="enfoque-titulo" className="max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">
               ¿Qué podemos mejorar en tu instalación?
@@ -66,7 +70,7 @@ export default function SanitaryApproach({ onConsult }: { onConsult: () => void 
               Cómo automatizar y monitorear una planta elevadora
             </Link>
           </div>
-        </div>
+        </section>
 
         <section
           id="cobertura"
@@ -77,6 +81,6 @@ export default function SanitaryApproach({ onConsult }: { onConsult: () => void 
           <p className="text-sm leading-6 text-slate-600">{coverageDescription}</p>
         </section>
       </div>
-    </section>
+    </div>
   );
 }

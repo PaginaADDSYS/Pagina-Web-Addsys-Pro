@@ -741,7 +741,7 @@ export default function AddsysWeb() {
                   src={logo}
                   loading="lazy"
                   alt={`Cliente ${i + 1}`}
-                  className="max-h-[60px] object-contain opacity-80 hover:opacity-100 transition"
+                  className="h-[60px] object-contain opacity-80 hover:opacity-100 transition"
                 />
               </div>
             ))}
