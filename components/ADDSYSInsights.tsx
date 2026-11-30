@@ -11,12 +11,12 @@ function InsightsNetwork() {
                   pointer-events-none
                   absolute
                   left-1/2
-                  top-36
+                  top-44
                   z-20
                   h-[250px]
                   w-[145%]
                   -translate-x-1/2
-                  opacity-75
+                  opacity-50
 
                   md:left-auto
                   md:right-[-15%]
@@ -278,17 +278,18 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
       </div>
 
       {/* PUBLICACIÓN DESTACADA */}
-      <div
+      <section
         id="insight-destacado"
+        aria-labelledby="insight-destacado-titulo"
         tabIndex={-1}
-        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21"
+        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 focus:outline-none md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21"
       >
         <div className="mb-3 text-center md:mb-5">
           <span className="hidden items-center rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-sky-700 md:inline-flex">
             ADDSYS INSIGHTS
           </span>
 
-          <h3 className="text-xl font-bold text-slate-800 md:mt-2 md:text-4xl">
+          <h3 id="insight-destacado-titulo" className="text-xl font-bold text-slate-800 md:mt-2 md:text-4xl">
             Ingeniería que comparte conocimiento
           </h3>
 
@@ -347,7 +348,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
             </div>
           </div>
         </article>
-      </div>
+      </section>
 
       {/* ÚLTIMAS PUBLICACIONES */}
       {otrasPublicaciones.length > 0 && (
