@@ -7,12 +7,16 @@ import ContactForm from "@/components/ContactForm";
 
 import FenixHeroWaves from "@/components/FenixHeroWaves";
 import HomeWaterProjects from "@/components/HomeWaterProjects";
+import SanitaryApproach, { coverageDescription, coverageTitle } from "@/components/SanitaryApproach";
+import ServiceCard from "@/components/ServiceCard";
+import { diagnosticService, newProjectService, operatingServices, projectServices } from "@/data/services";
 
 export default function AddsysWeb() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
+  const [selectedService, setSelectedService] = useState("");
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const isHovered = useRef(false);
@@ -86,36 +90,7 @@ export default function AddsysWeb() {
     },
   ];
 
-  const services = [
-    {
-      title: "Proyectos sanitarios completos",
-      desc: "Nos encargamos desde el diseño hasta la ejecución, entregando soluciones llave en mano para agua potable y alcantarillado.",
-    },
-    {
-      title: "Diseño y construcción de redes",
-      desc: "Desarrollamos redes eficientes de distribución y recolección, cumpliendo normativa y optimizando costos.",
-    },
-    {
-      title: "Arranques y empalmes",
-      desc: "Conectamos tu proyecto a redes existentes de forma segura, rápida y certificada.",
-    },
-    {
-      title: "Extensión de redes",
-      desc: "Ampliamos infraestructura sanitaria para nuevos proyectos urbanos e industriales.",
-    },
-    {
-      title: "Plantas elevadoras",
-      desc: "Soluciones técnicas para bombeo y elevación de aguas en distintos escenarios.",
-    },
-    {
-      title: "Plantas de tratamiento",
-      desc: "Diseño, operación y mantenimiento de sistemas de tratamiento de aguas residuales.",
-    },
-    {
-      title: "Mantenimiento sanitario",
-      desc: "Aseguramos el correcto funcionamiento de tu infraestructura con mantenimiento especializado.",
-    },
-  ];
+  const selectDiagnostic = () => setSelectedService(diagnosticService.id);
 
   const whatsappNumber = "56968785641";
   const whatsappMessage = encodeURIComponent(
@@ -180,8 +155,8 @@ export default function AddsysWeb() {
               Clientes
             </a>
 
-            <a href="#cobertura" className="transition hover:text-sky-700">
-              Cobertura
+            <a href="#enfoque" className="transition hover:text-sky-700">
+              Nuestro enfoque
             </a>
 
             <a
@@ -195,6 +170,7 @@ export default function AddsysWeb() {
           {/* CTA */}
           <a
             href="#contacto"
+            onClick={() => setSelectedService(newProjectService.id)}
             className="hidden lg:inline-flex h-9 items-center justify-center rounded-xl bg-sky-600 px-5 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             Solicitar Cotización
@@ -254,11 +230,11 @@ export default function AddsysWeb() {
             </a>
 
             <a
-              href="#cobertura"
+              href="#enfoque"
               onClick={() => setMobileMenuOpen(false)}
               className="transition hover:text-sky-700"
             >
-              Cobertura
+              Nuestro enfoque
             </a>
 
             <a
@@ -271,7 +247,10 @@ export default function AddsysWeb() {
 
             <a
               href="#contacto"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                setSelectedService(newProjectService.id);
+                setMobileMenuOpen(false);
+              }}
               className="rounded-xl bg-sky-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-sky-700"
             >
               Solicitar Cotización
@@ -289,20 +268,20 @@ export default function AddsysWeb() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-8 px-5 py-9 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:py-16">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end">
             <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950">
-              Ingeniería sanitaria para proyectos de agua potable y alcantarillado
+              Ingeniería sanitaria para mejorar la infraestructura que ya tienes
             </h1>
 
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg">
-              Diseñamos, mantenemos y ejecutamos redes, plantas elevadoras y
-              otras obras sanitarias para proyectos en todo Chile.
+              Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Cuando hace falta ampliar o construir, también diseñamos y ejecutamos la solución.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#contacto"
+                onClick={selectDiagnostic}
                 className="inline-flex min-h-12 items-center rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:text-base"
               >
-                Solicitar cotización
+                Cuéntanos qué está fallando
               </a>
               <a
                 href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
@@ -341,22 +320,36 @@ export default function AddsysWeb() {
         <div className="max-w-7xl mx-auto px-6">
           {/* SERVICIOS */}
           <h2 className="text-3xl md:text-4xl font-bold">¿Cómo te ayudamos?</h2>
-          <p className="mt-4 text-gray-600 max-w-2xl">
-            Entregamos soluciones sanitarias completas para que tu proyecto
-            funcione sin problemas, cumpla normativa y se ejecute de forma
-            eficiente.
-          </p>
+          <article className="mt-6 flex flex-col items-start gap-5 rounded-2xl border border-sky-200 bg-sky-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="max-w-2xl">
+              <h3 className="text-xl font-semibold text-slate-950 sm:text-2xl">{diagnosticService.title}</h3>
+              <p className="mt-3 leading-7 text-slate-700">{diagnosticService.description}</p>
+            </div>
+            <a
+              href="#contacto"
+              onClick={selectDiagnostic}
+              className="inline-flex min-h-12 shrink-0 items-center rounded-xl bg-sky-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700"
+            >
+              Consultar por este servicio
+            </a>
+          </article>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mt-10">
-            {services.map((s) => (
-              <div
-                key={s.title}
-                className="rounded-[20px] border border-slate-200 bg-white p-6 shadow-[0_8px_32px_rgba(0,0,0,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(0,0,0,0.08)]"
-              >
-                <h3 className="font-semibold text-lg">{s.title}</h3>
-                <p className="mt-3 text-sm text-gray-600">{s.desc}</p>
-              </div>
-            ))}
+          <div className="mt-10">
+            <h3 className="text-2xl font-semibold text-slate-950">Instalaciones en operación</h3>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {operatingServices.map((service) => (
+                <ServiceCard key={service.id} service={service} onConsult={setSelectedService} />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <h3 className="text-2xl font-semibold text-slate-950">Proyectos nuevos y ampliaciones</h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {projectServices.map((service) => (
+                <ServiceCard key={service.id} service={service} onConsult={setSelectedService} />
+              ))}
+            </div>
           </div>
 
           {/* POR QUE ELEGIRNOS (ahora dentro del mismo contenedor) */}
@@ -754,140 +747,14 @@ export default function AddsysWeb() {
         </div>
       </section>
 
-      {/* COBERTURA */}
-      <section id="cobertura" className="scroll-mt-0 py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          {/* TARJETA CONTENEDORA (igual estilo proyectos) */}
-
-          <h2 className="text-2xl md:text-4xl font-bold leading-tight">
-            Cobertura a nivel nacional
-          </h2>
-          <p className="mt-4 text-gray-600 max-w-6xl leading-7">
-            En ADDSYS contamos con capacidad para desarrollar proyectos
-            sanitarios a nivel nacional, con experiencia en distintas
-            condiciones geográficas y operativas. Nos adaptamos a las
-            necesidades de cada cliente, asegurando soluciones eficientes tanto
-            en zonas urbanas como en entornos industriales.
-          </p>
-
-          {/* TARJETAS PEQUEÑAS (como antes) */}
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-10">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-              <h3 className="font-semibold text-lg">Zona de atención</h3>
-              <p className="mt-3 text-sm text-gray-600">
-                Presencia y capacidad operativa en todo el territorio nacional.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-              <h3 className="font-semibold text-lg">Tipo de clientes</h3>
-              <p className="mt-3 text-sm text-gray-600">
-                Empresas, particulares, municipalidades e instituciones.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-              <h3 className="font-semibold text-lg">Tipo de proyectos</h3>
-              <p className="mt-3 text-sm text-gray-600">
-                Redes, empalmes, plantas elevadoras y tratamiento de aguas.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition">
-              <h3 className="font-semibold text-lg">Experiencia</h3>
-              <p className="mt-3 text-sm text-gray-600">
-                Más de 8 años desarrollando soluciones sanitarias confiables.
-              </p>
-            </div>
-          </div>
-          <div className="mt-16 relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#021B44] via-[#032B73] to-[#021B44] p-8 md:p-14 text-white shadow-2xl">
-            {/* Glow */}
-            <div className="absolute -top-20 -left-20 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl"></div>
-            <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"></div>
-
-            <div className="relative z-10 grid lg:grid-cols-[1.2fr_0.8fr_1fr] gap-10 items-center">
-              {/* Texto */}
-              <div>
-                <div className="inline-flex items-center rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
-                  COBERTURA OPERACIONAL NACIONAL
-                </div>
-
-                <h3 className="mt-6 text-4xl md:text-5xl font-bold leading-tight">
-                  Ejecutamos proyectos sanitarios en todo Chile
-                </h3>
-
-                <div className="mt-6 h-1 w-20 rounded-full bg-cyan-400"></div>
-
-                <p className="mt-8 text-white/80 leading-8 text-lg">
-                  Desde Temuco, ADDSYS desarrolla soluciones sanitarias para
-                  proyectos urbanos, industriales y domiciliarios, coordinando
-                  diseño, ejecución y soporte técnico en distintas regiones del
-                  país.
-                </p>
-
-                <div className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-                  <div className="text-sm text-white/60">Base operacional</div>
-
-                  <div className="mt-2 text-3xl font-bold">Temuco, Chile</div>
-
-                  <div className="mt-2 text-white/70">
-                    Cobertura y capacidad operativa a nivel nacional.
-                  </div>
-                </div>
-              </div>
-
-              {/* MAPA */}
-              <div className="relative flex justify-center">
-                <img
-                  src="/Cob_MapChile.png"
-                  loading="lazy"
-                  alt="Cobertura Chile"
-                  className="h-[520px] md:h-[720px] object-contain scale-140 opacity-95 drop-shadow-[0_25px_35px_rgba(0,0,0,0.45)]"
-                />
-              </div>
-
-              {/* Indicadores */}
-              <div className="grid gap-5">
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-                  <div className="text-sm text-white/60">Cobertura</div>
-
-                  <div className="mt-2 text-4xl font-bold">Nacional</div>
-
-                  <div className="mt-2 text-white/70">
-                    Operación en todo el territorio chileno.
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-                  <div className="text-sm text-white/60">Experiencia</div>
-
-                  <div className="mt-2 text-4xl font-bold">+8 años</div>
-
-                  <div className="mt-2 text-white/70">
-                    Desarrollo de soluciones sanitarias confiables.
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-                  <div className="text-sm text-white/60">Proyectos</div>
-
-                  <div className="mt-2 text-4xl font-bold">Sanitarios</div>
-
-                  <div className="mt-2 text-white/70">
-                    Urbanos, industriales y domiciliarios.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SanitaryApproach onConsult={selectDiagnostic} />
 
       <ADDSYSInsights />
 
       {/* CONTACTO */}
       <section
         id="contacto"
+        tabIndex={-1}
         className="scroll-mt-20 py-24 bg-slate-900 text-white"
       >
         <div className="max-w-7xl mx-auto px-6">
@@ -895,27 +762,16 @@ export default function AddsysWeb() {
             {/* TEXTO */}
             <div>
               <h2 className="text-3xl md:text-4xl font-bold">
-                ¿Necesitas apoyo en tu proyecto sanitario?
+                Cuéntanos qué necesitas resolver
               </h2>
 
               <p className="mt-4 text-slate-300 leading-8">
-                En ADDSYS llevamos más de 8 años desarrollando soluciones
-                sanitarias desde Temuco, apoyando proyectos de agua potable y
-                aguas servidas en toda la zona sur del país.
+                Si tienes una falla en una instalación en uso o necesitas cotizar una obra, envíanos los antecedentes para orientar la consulta.
               </p>
 
-              <p className="mt-4 text-slate-300 leading-8">
-                Cuéntanos tu requerimiento y te orientamos con una solución
-                técnica clara, práctica y ajustada a tu proyecto.
-              </p>
-
-              <div className="mt-8 space-y-3 text-sm text-slate-300">
-                <div>
-                  ✔ Experiencia en proyectos domiciliarios, urbanos e
-                  industriales
-                </div>
-                <div>✔ Atención en Temuco y todo Chile</div>
-                <div>✔ Respuesta rápida y asesoría directa</div>
+              <div className="mt-6">
+                <p className="font-medium">{coverageTitle}</p>
+                <p className="mt-1 text-sm leading-6 text-slate-300">{coverageDescription}</p>
               </div>
 
               <div className="mt-8">
@@ -923,7 +779,7 @@ export default function AddsysWeb() {
                   href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-green-500 text-white px-6 py-3 rounded-2xl font-medium hover:bg-green-600 transition shadow-sm"
+                  className="inline-flex min-h-12 items-center rounded-2xl bg-green-500 px-6 py-3 font-medium text-green-950 transition hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Escribir por WhatsApp
                 </a>
@@ -931,14 +787,10 @@ export default function AddsysWeb() {
             </div>
 
             {/* FORMULARIO */}
-            <div className="bg-white text-gray-800 rounded-[20px] p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+            <div className="bg-white text-gray-800 rounded-[20px] p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
               <h3 className="text-xl font-semibold mb-4">Solicitar contacto</h3>
 
-              <ContactForm />
-
-              <p className="text-xs text-gray-500 mt-4">
-                Te responderemos a la brevedad posible.
-              </p>
+              <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
             </div>
           </div>
         </div>
@@ -998,7 +850,7 @@ export default function AddsysWeb() {
               </h3>
               <div className="mt-4 space-y-3 text-sm text-slate-500">
                 <div>Temuco, Chile</div>
-                <div>Cobertura en todo el país</div>
+                <div>Atención en todo Chile</div>
                 <div>operaciones@addsys.cl</div>
                 <a
                   href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
@@ -1032,108 +884,5 @@ export default function AddsysWeb() {
         WhatsApp
       </a>
     </div>
-  );
-}
-
-function ModernContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">(
-    "idle",
-  );
-
-  return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault();
-
-        setIsSubmitting(true);
-        setFormStatus("idle");
-
-        const form = e.currentTarget;
-        const formData = new FormData(form);
-
-        const data = {
-          nombre: formData.get("nombre"),
-          email: formData.get("email"),
-          mensaje: formData.get("mensaje"),
-        };
-
-        try {
-          const response = await fetch("/api/contact", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(data),
-          });
-
-          if (!response.ok) {
-            throw new Error("Error al enviar");
-          }
-
-          form.reset();
-          setFormStatus("success");
-        } catch (error) {
-          console.error(error);
-          setFormStatus("error");
-        } finally {
-          setIsSubmitting(false);
-        }
-      }}
-      className="grid gap-4 border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm bg-white"
-    >
-      <div className="grid gap-4">
-        <input
-          name="nombre"
-          type="text"
-          placeholder="Nombre"
-          required
-          className="border border-slate-300 p-2 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 transition"
-        />
-
-        <input
-          name="email"
-          type="email"
-          placeholder="Correo electrónico"
-          required
-          className="border border-slate-300 p-2 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 transition"
-        />
-      </div>
-
-      <textarea
-        name="mensaje"
-        placeholder="Cuéntanos brevemente tu proyecto"
-        rows={4}
-        required
-        className="w-full border border-gray-300 rounded-lg px-4 py-2 min-h-[120px] resize-none focus:outline-none focus:ring-2 focus:ring-sky-500"
-      />
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-sky-600 text-white py-3 rounded-lg font-medium hover:bg-sky-700 transition disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-      >
-        {isSubmitting ? (
-          <>
-            <span className="h-4 w-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-            Enviando...
-          </>
-        ) : (
-          "Enviar solicitud"
-        )}
-      </button>
-
-      {formStatus === "success" && (
-        <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-          ✓ Solicitud enviada correctamente. Te contactaremos pronto.
-        </div>
-      )}
-
-      {formStatus === "error" && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          Ocurrió un problema al enviar la solicitud. Intenta nuevamente.
-        </div>
-      )}
-    </form>
   );
 }

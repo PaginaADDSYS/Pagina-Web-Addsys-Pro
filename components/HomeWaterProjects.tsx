@@ -8,16 +8,16 @@ const homeWaterProjects = [
   {
     id: "potable",
     label: "Agua potable",
-    src: "/Images/F_OB/Grid2.jpg",
-    alt: "Bombas verticales de una planta elevadora de agua potable",
+    src: "/Images/F_OB/Carr30.jpg",
+    alt: "Estanques, bomba y tuberías de un sistema particular rural de agua potable",
     position: "50% 50%",
   },
   {
     id: "servidas",
     label: "Aguas servidas",
-    src: "/Images/F_OB/Grid1.jpg",
-    alt: "Bombas sumergibles y sensores de nivel en una cámara de aguas servidas",
-    position: "46% 50%",
+    src: "/Images/106.jpeg",
+    alt: "Unión de tuberías de aguas servidas en una excavación para conectar a la red pública",
+    position: "50% 50%",
   },
 ] as const;
 
@@ -25,7 +25,7 @@ type WaterProject = (typeof homeWaterProjects)[number];
 
 // El encuadre puede recortar los lados de una foto panorámica.
 const photoSizes =
-  "(min-width: 1280px) 800px, (min-width: 768px) calc((100vw - 6rem) * 0.67), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2.5rem)";
+  "(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 3rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2.5rem)";
 
 export default function HomeWaterProjects() {
   const [selectedProject, setSelectedProject] = useState<WaterProject>(

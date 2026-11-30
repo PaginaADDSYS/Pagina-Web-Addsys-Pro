@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { contactServices } from "@/data/services";
 
 export async function POST(req: Request) {
   const body: unknown = await req.json().catch(() => null);
@@ -7,12 +8,14 @@ export async function POST(req: Request) {
     return Response.json({ success: false }, { status: 400 });
   }
 
-  const { nombre, email, mensaje } = body as Record<string, unknown>;
+  const { nombre, email, mensaje, servicio } = body as Record<string, unknown>;
+  const service = contactServices.find(({ id }) => id === servicio);
 
   if (
     typeof nombre !== "string" || !nombre.trim() ||
     typeof email !== "string" || !/^[^\s@]+@[^\s@]+$/.test(email.trim()) ||
-    typeof mensaje !== "string" || !mensaje.trim()
+    typeof mensaje !== "string" || !mensaje.trim() ||
+    (servicio != null && servicio !== "" && !service)
   ) {
     return Response.json({ success: false }, { status: 400 });
   }
@@ -24,7 +27,16 @@ export async function POST(req: Request) {
       from: "ADDSYS Contacto <contacto@addsys.cl>",
       to: ["operaciones@addsys.cl"],
       subject: `Nueva solicitud web - ${name}`,
-      text: `Nueva solicitud desde addsys.cl\n\nNombre: ${name}\nCorreo: ${email.trim()}\n\nMensaje:\n${mensaje.trim()}`,
+      text: [
+        "Nueva solicitud desde addsys.cl",
+        "",
+        `Nombre: ${name}`,
+        `Correo: ${email.trim()}`,
+        ...(service ? [`Servicio: ${service.title}`] : []),
+        "",
+        "Mensaje:",
+        mensaje.trim(),
+      ].join("\n"),
     });
 
     if (error || !data?.id) {

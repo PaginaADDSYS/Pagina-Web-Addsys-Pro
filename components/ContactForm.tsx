@@ -1,11 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { contactServices } from "@/data/services";
 
 const fieldClass =
-  "w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-sky-600";
+  "w-full rounded-2xl border border-slate-300 py-3 outline-none focus:ring-2 focus:ring-sky-600";
 
-export default function ContactForm() {
+export default function ContactForm({
+  selectedService,
+  onServiceChange,
+}: {
+  selectedService: string;
+  onServiceChange: (serviceId: string) => void;
+}) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -24,6 +31,7 @@ export default function ContactForm() {
           nombre: formData.get("nombre"),
           email: formData.get("email"),
           mensaje: formData.get("mensaje"),
+          servicio: selectedService,
         }),
       });
       const result = await response.json();
@@ -34,6 +42,7 @@ export default function ContactForm() {
       }
 
       form.reset();
+      onServiceChange("");
       setStatus("success");
     } catch {
       setStatus("error");
@@ -44,23 +53,44 @@ export default function ContactForm() {
     <form onSubmit={submit} className="grid gap-4">
       <div className="grid gap-1.5">
         <label htmlFor="contact-name" className="text-sm font-medium">Nombre</label>
-        <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass} />
+        <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass + " px-4"} />
       </div>
 
       <div className="grid gap-1.5">
         <label htmlFor="contact-email" className="text-sm font-medium">Correo electrónico</label>
-        <input id="contact-email" name="email" type="email" autoComplete="email" required className={fieldClass} />
+        <input id="contact-email" name="email" type="email" autoComplete="email" required className={fieldClass + " px-4"} />
+      </div>
+
+      <div className="grid gap-1.5">
+        <label htmlFor="contact-service" className="text-sm font-medium">
+          Servicio <span className="font-normal text-slate-600">(opcional)</span>
+        </label>
+        <select
+          id="contact-service"
+          name="servicio"
+          value={selectedService}
+          onChange={(event) => onServiceChange(event.target.value)}
+          className={fieldClass + " bg-white pl-2 pr-1 sm:px-4"}
+        >
+          <option value="">Selecciona un servicio</option>
+          {contactServices.map((service) => (
+            <option key={service.id} value={service.id}>{service.title}</option>
+          ))}
+        </select>
       </div>
 
       <div className="grid gap-1.5">
         <label htmlFor="contact-message" className="text-sm font-medium">Mensaje</label>
+        <p id="contact-message-help" className="text-sm leading-5 text-slate-600">
+          Indícanos la comuna, el tipo de instalación y el problema observado o la obra que necesitas.
+        </p>
         <textarea
           id="contact-message"
           name="mensaje"
-          placeholder="Cuéntanos brevemente tu proyecto"
+          aria-describedby="contact-message-help"
           rows={4}
           required
-          className={fieldClass + " min-h-[155px] resize-y"}
+          className={fieldClass + " min-h-[155px] resize-y px-4"}
         />
       </div>
 
