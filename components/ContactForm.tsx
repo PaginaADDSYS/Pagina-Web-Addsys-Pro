@@ -50,18 +50,18 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4">
-      <div className="grid gap-1.5">
+    <form onSubmit={submit} className="grid gap-4 lg:grid-cols-2 lg:gap-y-3">
+      <div className="grid min-w-0 gap-1.5">
         <label htmlFor="contact-name" className="text-sm font-medium">Nombre</label>
         <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass + " px-4"} />
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid min-w-0 gap-1.5">
         <label htmlFor="contact-email" className="text-sm font-medium">Correo electrónico</label>
         <input id="contact-email" name="email" type="email" autoComplete="email" required className={fieldClass + " px-4"} />
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid gap-1.5 lg:col-span-2">
         <label htmlFor="contact-service" className="text-sm font-medium">
           Servicio <span className="font-normal text-slate-600">(opcional)</span>
         </label>
@@ -79,7 +79,7 @@ export default function ContactForm({
         </select>
       </div>
 
-      <div className="grid gap-1.5">
+      <div className="grid gap-1.5 lg:col-span-2">
         <label htmlFor="contact-message" className="text-sm font-medium">Mensaje</label>
         <p id="contact-message-help" className="text-sm leading-5 text-slate-600">
           Indícanos la comuna, el tipo de instalación y el problema observado o la obra que necesitas.
@@ -90,11 +90,11 @@ export default function ContactForm({
           aria-describedby="contact-message-help"
           rows={4}
           required
-          className={fieldClass + " min-h-[155px] resize-y px-4"}
+          className={fieldClass + " min-h-[155px] resize-y px-4 lg:h-28 lg:min-h-28"}
         />
       </div>
 
-      <div>
+      <div className="lg:col-span-2">
         <button
           type="submit"
           disabled={status === "sending"}

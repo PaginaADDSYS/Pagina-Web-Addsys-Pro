@@ -757,7 +757,7 @@ export default function AddsysWeb() {
       <section
         id="contacto"
         tabIndex={-1}
-        className="scroll-mt-20 py-24 bg-slate-900 text-white"
+        className="scroll-mt-20 py-24 bg-slate-900 text-white lg:py-7"
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
@@ -789,8 +789,8 @@ export default function AddsysWeb() {
             </div>
 
             {/* FORMULARIO */}
-            <div className="bg-white text-gray-800 rounded-[20px] p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
-              <h3 className="text-xl font-semibold mb-4">Solicitar contacto</h3>
+            <div className="bg-white text-gray-800 rounded-[20px] p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)] lg:p-6">
+              <h3 className="text-xl font-semibold mb-4 lg:mb-3">Solicitar contacto</h3>
 
               <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
             </div>
