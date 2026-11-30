@@ -265,23 +265,28 @@ export default function AddsysWeb() {
         ref={heroSection}
         className="scroll-mt-35 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] bg-white"
       >
-        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-8 px-5 py-9 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-5 px-5 py-6 max-[359px]:gap-4 max-[359px]:px-4 max-[359px]:pt-5 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
-            <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 lg:text-[clamp(2.125rem,3.55vw,3rem)]">
+            <h1 className="text-[clamp(1.625rem,7.7vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[clamp(2rem,5vw,3.5rem)] lg:text-[clamp(2.125rem,3.55vw,3rem)]">
               <span className="lg:block">Ingeniería sanitaria para</span>{" "}
               <span className="lg:block">mejorar la infraestructura</span>{" "}
               <span className="lg:block">que ya tienes</span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
-              Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Cuando hace falta ampliar o construir, también diseñamos y ejecutamos la solución.
+            <p className="mt-3 max-w-lg text-[0.9375rem] leading-6 text-slate-700 max-[359px]:leading-5 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
+              <span className="sm:hidden">
+                Si tu instalación de agua potable o aguas servidas falla o queda corta, evaluamos qué se puede aprovechar y cómo mejorarla. También diseñamos y ejecutamos ampliaciones u obras nuevas.
+              </span>
+              <span className="hidden sm:inline">
+                Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Cuando hace falta ampliar o construir, también diseñamos y ejecutamos la solución.
+              </span>
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3 lg:mt-5">
+            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3 lg:mt-5">
               <a
                 href="#contacto"
                 onClick={selectDiagnostic}
-                className="inline-flex min-h-12 items-center rounded-xl bg-sky-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:text-base lg:px-4"
+                className="inline-flex min-h-11 items-center rounded-xl bg-sky-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
               >
                 Cuéntanos qué está fallando
               </a>
@@ -289,9 +294,10 @@ export default function AddsysWeb() {
                 href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-xl border border-green-500 bg-green-500 px-5 py-3 text-sm font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:text-base lg:px-4"
+                aria-label="Hablar por WhatsApp"
+                className="inline-flex min-h-11 items-center rounded-xl border border-green-500 bg-green-500 px-3 py-2 text-sm font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
               >
-                Hablar por WhatsApp
+                <span><span className="hidden sm:inline">Hablar por </span>WhatsApp</span>
               </a>
             </div>
           </div>
