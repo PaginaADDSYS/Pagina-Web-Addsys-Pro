@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { contactServices } from "@/data/services";
 
 const fieldClass =
-  "w-full rounded-2xl border border-slate-300 py-3 outline-none focus:ring-2 focus:ring-sky-600";
+  "min-h-11 w-full rounded-2xl border border-slate-300 py-2 outline-none focus:ring-2 focus:ring-sky-600 md:py-3";
 
 export default function ContactForm({
   selectedService,
@@ -50,18 +50,18 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4 lg:grid-cols-2 lg:gap-y-3">
+    <form onSubmit={submit} className="grid grid-cols-2 gap-x-3 gap-y-3 md:grid-cols-1 md:gap-4 lg:grid-cols-2 lg:gap-y-3">
       <div className="grid min-w-0 gap-1.5">
         <label htmlFor="contact-name" className="text-sm font-medium">Nombre</label>
-        <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass + " px-4"} />
+        <input id="contact-name" name="nombre" autoComplete="name" required className={fieldClass + " px-3 md:px-4"} />
       </div>
 
       <div className="grid min-w-0 gap-1.5">
-        <label htmlFor="contact-email" className="text-sm font-medium">Correo electrónico</label>
-        <input id="contact-email" name="email" type="email" autoComplete="email" required className={fieldClass + " px-4"} />
+        <label htmlFor="contact-email" className="text-sm font-medium">Correo<span className="hidden md:inline"> electrónico</span></label>
+        <input id="contact-email" name="email" type="email" autoComplete="email" required className={fieldClass + " px-3 md:px-4"} />
       </div>
 
-      <div className="grid gap-1.5 lg:col-span-2">
+      <div className="col-span-full grid min-w-0 gap-1.5">
         <label htmlFor="contact-service" className="text-sm font-medium">
           Servicio <span className="font-normal text-slate-600">(opcional)</span>
         </label>
@@ -79,22 +79,23 @@ export default function ContactForm({
         </select>
       </div>
 
-      <div className="grid gap-1.5 lg:col-span-2">
+      <div className="col-span-full grid gap-1.5">
         <label htmlFor="contact-message" className="text-sm font-medium">Mensaje</label>
         <p id="contact-message-help" className="text-sm leading-5 text-slate-600">
-          Indícanos la comuna, el tipo de instalación y el problema observado o la obra que necesitas.
+          <span className="md:hidden">Incluye la comuna, el tipo de instalación y qué necesitas.</span>
+          <span className="hidden md:inline">Indícanos la comuna, el tipo de instalación y el problema observado o la obra que necesitas.</span>
         </p>
         <textarea
           id="contact-message"
           name="mensaje"
           aria-describedby="contact-message-help"
-          rows={4}
+          rows={3}
           required
-          className={fieldClass + " min-h-[155px] resize-y px-4 lg:h-28 lg:min-h-28"}
+          className={fieldClass + " min-h-24 resize-y px-3 md:min-h-[155px] md:px-4 lg:h-28 lg:min-h-28"}
         />
       </div>
 
-      <div className="lg:col-span-2">
+      <div className="col-span-full">
         <button
           type="submit"
           disabled={status === "sending"}

@@ -15,7 +15,9 @@ export default function AddsysWeb() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
+  const contactSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
+  const [contactInView, setContactInView] = useState(false);
   const [selectedService, setSelectedService] = useState("");
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -23,13 +25,18 @@ export default function AddsysWeb() {
 
 
   useEffect(() => {
-    const section = heroSection.current;
-    if (!section) return;
+    const hero = heroSection.current;
+    const contact = contactSection.current;
+    if (!hero || !contact) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      setHeroInView(entry.isIntersecting);
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === hero) setHeroInView(entry.isIntersecting);
+        if (entry.target === contact) setContactInView(entry.isIntersecting);
+      }
     });
-    observer.observe(section);
+    observer.observe(hero);
+    observer.observe(contact);
     return () => observer.disconnect();
   }, []);
 
@@ -762,27 +769,33 @@ export default function AddsysWeb() {
       {/* CONTACTO */}
       <section
         id="contacto"
+        ref={contactSection}
         tabIndex={-1}
-        className="scroll-mt-20 py-24 bg-slate-900 text-white lg:min-h-[calc(100dvh_-_5rem)] lg:py-7"
+        className="scroll-mt-20 bg-slate-900 py-5 text-white max-md:min-h-[calc(100dvh_-_5rem)] md:py-24 lg:min-h-[calc(100dvh_-_5rem)] lg:py-7"
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-            {/* TEXTO */}
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <div className="mx-auto grid max-w-6xl items-start gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-12 md:gap-y-0">
+            <div className="md:col-start-1 md:row-start-1">
+              <h2 className="text-2xl font-bold md:text-4xl">
                 Cuéntanos qué necesitas resolver
               </h2>
 
-              <p className="mt-4 text-slate-300 leading-8">
+              <p className="mt-4 hidden leading-8 text-slate-300 md:block">
                 Si tienes una falla en una instalación en uso o necesitas cotizar una obra, envíanos los antecedentes para orientar la consulta.
               </p>
+            </div>
 
-              <div className="mt-6">
-                <p className="font-medium">{coverageTitle}</p>
-                <p className="mt-1 text-sm leading-6 text-slate-300">{coverageDescription}</p>
-              </div>
+            <div className="min-w-0 rounded-[20px] bg-white p-4 text-gray-800 shadow-[0_8px_32px_rgba(0,0,0,0.06)] md:col-start-2 md:row-span-2 md:row-start-1 md:p-8 lg:p-6">
+              <h3 className="mb-4 hidden text-xl font-semibold md:block lg:mb-3">Solicitar contacto</h3>
 
-              <div className="mt-8">
+              <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
+            </div>
+
+            <div className="mt-1 md:col-start-1 md:row-start-2 md:mt-6">
+              <p className="font-medium">{coverageTitle}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-300">{coverageDescription}</p>
+
+              <div className="mt-3 md:mt-8">
                 <a
                   href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
                   target="_blank"
@@ -794,12 +807,6 @@ export default function AddsysWeb() {
               </div>
             </div>
 
-            {/* FORMULARIO */}
-            <div className="bg-white text-gray-800 rounded-[20px] p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)] lg:p-6">
-              <h3 className="text-xl font-semibold mb-4 lg:mb-3">Solicitar contacto</h3>
-
-              <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
-            </div>
           </div>
         </div>
       </section>
@@ -887,7 +894,7 @@ export default function AddsysWeb() {
         href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""}`}
+        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView ? "max-md:invisible" : ""}`}
       >
         WhatsApp
       </a>
