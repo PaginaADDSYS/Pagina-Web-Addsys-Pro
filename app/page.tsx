@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 
 import ADDSYSInsights from "@/components/ADDSYSInsights";
+import ContactForm from "@/components/ContactForm";
 
 import FenixHeroWaves from "@/components/FenixHeroWaves";
 import HomeWaterProjects from "@/components/HomeWaterProjects";
@@ -12,11 +13,6 @@ export default function AddsysWeb() {
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">(
-    "idle",
-  );
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const isHovered = useRef(false);
@@ -938,104 +934,7 @@ export default function AddsysWeb() {
             <div className="bg-white text-gray-800 rounded-[20px] p-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
               <h3 className="text-xl font-semibold mb-4">Solicitar contacto</h3>
 
-              <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-
-                  setIsSubmitting(true);
-                  setFormStatus("idle");
-
-                  const form = e.currentTarget;
-                  const formData = new FormData(form);
-
-                  const data = {
-                    nombre: formData.get("nombre"),
-                    email: formData.get("email"),
-                    mensaje: formData.get("mensaje"),
-                  };
-
-                  try {
-                    const response = await fetch("/api/contact", {
-                      method: "POST",
-                      headers: {
-                        "Content-Type": "application/json",
-                      },
-                      body: JSON.stringify(data),
-                    });
-
-                    if (!response.ok) {
-                      throw new Error("Error al enviar");
-                    }
-
-                    form.reset();
-                    setFormStatus("success");
-                    setTimeout(() => {
-                      setFormStatus("idle");
-                      setIsSubmitting(false);
-                    }, 5000);
-                  } catch (error) {
-                    setFormStatus("error");
-                    setTimeout(() => {
-                      setFormStatus("idle");
-                      setIsSubmitting(false);
-                    }, 5000);
-                    console.error(error);
-                  }
-                }}
-                className="grid gap-4 p-0"
-              >
-                <div className="grid gap-4">
-                  <input
-                    name="nombre"
-                    type="text"
-                    placeholder="Nombre"
-                    required
-                    className="border border-slate-300 p-2 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 transition"
-                  />
-
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder="Correo electrónico"
-                    required
-                    className="border border-slate-300 p-2 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 transition"
-                  />
-                </div>
-                <textarea
-                  name="mensaje"
-                  placeholder="Cuéntanos brevemente tu proyecto"
-                  rows={4}
-                  className="w-full border border-gray-300 rounded-2xl px-4 py-2 min-h-[155px] resize-none focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  required
-                />
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-sky-600 text-white py-3 rounded-2xl font-medium hover:bg-sky-700 transition disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <span className="h-4 w-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
-                      Enviando...
-                    </>
-                  ) : (
-                    "Enviar solicitud"
-                  )}
-                </button>
-                {formStatus === "success" && (
-                  <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-                    ✓ Solicitud enviada correctamente. Te contactaremos pronto.
-                  </div>
-                )}
-
-                {formStatus === "error" && (
-                  <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    Ocurrió un problema al enviar la solicitud. Intenta
-                    nuevamente.
-                  </div>
-                )}
-              </form>
+              <ContactForm />
 
               <p className="text-xs text-gray-500 mt-4">
                 Te responderemos a la brevedad posible.

@@ -1,31 +1,40 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
+  const body: unknown = await req.json().catch(() => null);
+
+  if (typeof body !== "object" || body === null) {
+    return Response.json({ success: false }, { status: 400 });
+  }
+
+  const { nombre, email, mensaje } = body as Record<string, unknown>;
+
+  if (
+    typeof nombre !== "string" || !nombre.trim() ||
+    typeof email !== "string" || !/^[^\s@]+@[^\s@]+$/.test(email.trim()) ||
+    typeof mensaje !== "string" || !mensaje.trim()
+  ) {
+    return Response.json({ success: false }, { status: 400 });
+  }
+
   try {
-    const body = await req.json();
-
-    const { nombre, email, mensaje } = body;
-
-    const data = await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const name = nombre.trim().replace(/\s+/g, " ");
+    const { data, error } = await resend.emails.send({
       from: "ADDSYS Contacto <contacto@addsys.cl>",
       to: ["operaciones@addsys.cl"],
-      subject: `Nueva solicitud web - ${nombre}`,
-      html: `
-        <h2>Nueva solicitud desde addsys.cl</h2>
-
-        <p><strong>Nombre:</strong> ${nombre}</p>
-        <p><strong>Email:</strong> ${email}</p>
-
-        <p><strong>Mensaje:</strong></p>
-        <p>${mensaje}</p>
-      `,
+      subject: `Nueva solicitud web - ${name}`,
+      text: `Nueva solicitud desde addsys.cl\n\nNombre: ${name}\nCorreo: ${email.trim()}\n\nMensaje:\n${mensaje.trim()}`,
     });
 
-    return Response.json({ success: true, data });
+    if (error || !data?.id) {
+      console.error("Resend no aceptó la solicitud web", error?.name);
+      return Response.json({ success: false }, { status: 502 });
+    }
 
-  } catch (error) {
-    return Response.json({ success: false, error });
+    return Response.json({ success: true });
+  } catch {
+    console.error("No se pudo enviar la solicitud web");
+    return Response.json({ success: false }, { status: 500 });
   }
 }
