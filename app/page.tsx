@@ -757,7 +757,7 @@ export default function AddsysWeb() {
       <section
         id="contacto"
         tabIndex={-1}
-        className="scroll-mt-20 py-24 bg-slate-900 text-white lg:py-7"
+        className="scroll-mt-20 py-24 bg-slate-900 text-white lg:min-h-[calc(100dvh_-_5rem)] lg:py-7"
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
