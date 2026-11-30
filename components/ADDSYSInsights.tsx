@@ -11,12 +11,12 @@ function InsightsNetwork() {
                   pointer-events-none
                   absolute
                   left-1/2
-                  top-44
+                  top-[270px]
                   z-20
-                  h-[250px]
+                  h-[390px]
                   w-[145%]
                   -translate-x-1/2
-                  opacity-50
+                  opacity-75
 
                   md:left-auto
                   md:right-[-15%]
@@ -119,7 +119,7 @@ function InsightsNetwork() {
 function InsightsWaves() {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 overflow-hidden md:bottom-[80px] md:h-[360px]"
+      className="pointer-events-none absolute inset-x-0 bottom-[80px] z-10 h-[min(360px,45dvh)] overflow-hidden md:h-[360px]"
       aria-hidden="true"
     >
       <svg
@@ -220,7 +220,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
       className="relative scroll-mt-20 overflow-hidden bg-[radial-gradient(circle_at_18%_20%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_82%_15%,_rgba(56,189,248,0.08),_transparent_30%)] bg-white md:scroll-mt-16"
     >
       {/* HERO */}
-      <div className="relative overflow-hidden md:min-h-[680px]">
+      <div className="relative min-h-[calc(100dvh_-_5rem)] overflow-hidden md:min-h-[680px]">
         {/* Glow tecnológico */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_88%_12%,_rgba(56,189,248,0.08),_transparent_30%)]" />
 
@@ -231,36 +231,36 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         <InsightsNetwork />
 
         {/* Contenido */}
-        <div className="relative z-30 mx-auto flex max-w-7xl items-start px-4 pb-16 pt-8 md:min-h-[680px] md:px-6 md:pb-64 md:pt-16 lg:pb-60 lg:pt-20">
+        <div className="relative z-30 mx-auto flex max-w-7xl items-start px-6 pb-20 pt-[clamp(2rem,7.5dvh,4rem)] max-[359px]:px-4 max-[359px]:pb-12 md:min-h-[680px] md:pb-64 md:pt-16 lg:pb-60 lg:pt-20">
           {" "}
           <div className="max-w-[570px]">
             {" "}
-            <div className="text-xl font-semibold tracking-[0.08em] text-sky-700 md:text-3xl">
+            <div className="text-2xl font-semibold tracking-[0.08em] text-sky-700 max-[359px]:text-xl md:text-3xl">
               {" "}
               ADDSYS Insights{" "}
             </div>{" "}
-            <h2 className="mt-3 max-w-[560px] text-3xl font-bold leading-[1.08] tracking-tight text-slate-700 md:mt-5 md:text-5xl lg:text-[58px]">
+            <h2 className="mt-5 max-w-[560px] text-4xl font-bold leading-[1.08] tracking-tight text-slate-700 max-[359px]:mt-3 max-[359px]:text-3xl md:text-5xl lg:text-[58px]">
               {" "}
               Ingeniería sanitaria <br /> impulsada por datos.{" "}
             </h2>{" "}
-            <p className="mt-3 max-w-[500px] text-sm leading-6 text-slate-600 md:mt-7 md:text-lg md:leading-7">
+            <p className="mt-7 max-w-[500px] leading-7 text-slate-600 max-[359px]:mt-4 max-[359px]:text-sm max-[359px]:leading-6 md:text-lg">
               {" "}
               Diseñamos soluciones que integran operación, telemetría,
               automatización e inteligencia para optimizar la infraestructura
               sanitaria.{" "}
             </p>{" "}
-            <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-9 md:gap-7">
+            <div className="mt-9 flex flex-wrap items-center gap-7 max-[359px]:mt-5 max-[359px]:gap-3">
               {" "}
               <a
                 href="#insight-destacado"
-                className="inline-flex min-h-11 items-center rounded-xl bg-sky-700 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition duration-300 hover:-translate-y-0.5 hover:bg-sky-700 hover:shadow-xl md:rounded-2xl md:bg-sky-600 md:px-7 md:py-4 md:text-base"
+                className="inline-flex min-h-11 items-center rounded-2xl bg-sky-700 px-7 py-4 font-semibold text-white shadow-lg shadow-sky-600/20 transition duration-300 hover:-translate-y-0.5 hover:bg-sky-700 hover:shadow-xl max-[359px]:px-4 max-[359px]:py-2 max-[359px]:text-sm md:bg-sky-600"
               >
                 {" "}
                 Explorar Insights{" "}
               </a>{" "}
               <a
                 href="#inicio"
-                className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-sky-700 transition hover:text-sky-900 md:text-base"
+                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900 max-[359px]:text-sm"
               >
                 {" "}
                 Conocer ADDSYS{" "}
@@ -282,7 +282,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         id="insight-destacado"
         aria-labelledby="insight-destacado-titulo"
         tabIndex={-1}
-        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 focus:outline-none md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21"
+        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 focus:outline-none max-md:min-h-[calc(100dvh_-_5rem)] md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21"
       >
         <div className="mb-3 text-center md:mb-5">
           <span className="hidden items-center rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-sky-700 md:inline-flex">
