@@ -4554,5 +4554,179 @@ La **SEREMI de Salud de la región donde se encuentra el inmueble** verifica las
 
 En **ADDSYS** podemos ayudarte a resolver el abastecimiento de agua potable en propiedades donde no hay un servicio de distribución disponible. Evaluamos las fuentes de suministro, la demanda y las condiciones del inmueble para diseñar la solución particular más adecuada para cada caso, de acuerdo con las exigencias sanitarias aplicables.`,
 },
+{
+  id: 16,
+  categoria: "ADDSYS Insights",
+  titulo: "¿Qué regula la Ley 20.998 de Servicios Sanitarios Rurales y qué sigue en implementación?",
+  tituloSEO: "Ley 20.998 de Servicios Sanitarios Rurales en Chile",
+  resumen: "Qué regula la Ley 20.998 y qué cambia frente al régimen urbano. Factibilidad, plazos, límites de mantención, conexión a alcantarillado y tarifas.",
+  imagen: "/img_pub_16.jpg",
+  fecha: "6 de diciembre de 2026",
+  fechaISO: "2026-12-06",
+  fechaPublicacionISO: "2026-12-06T11:03:09-03:00",
+  tiempoLectura: "13 min de lectura",
+  destacada: false,
+  fuentes: [
+    {
+      titulo: "Ley N.º 20.998, texto vigente y artículos transitorios — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idLey=20998",
+    },
+    {
+      titulo: "Decreto MOP N.º 50/2019, Reglamento de Servicios Sanitarios Rurales — Diario Oficial",
+      url: "https://www.diariooficial.interior.gob.cl/publicaciones/2020/10/19/42783/01/1830833.pdf",
+    },
+    {
+      titulo: "Decreto MOP N.º 159, aplicación gradual de tarifas — Diario Oficial",
+      url: "https://www.diariooficial.interior.gob.cl/publicaciones/2026/02/25/44385/01/2769917.pdf",
+    },
+    {
+      titulo: "Registro de Operadores — Subdirección de Servicios Sanitarios Rurales del MOP",
+      url: "https://ssr.mop.gob.cl/registro-operadores/",
+    },
+    {
+      titulo: "Calendarios y procesos de Servicios Sanitarios Rurales — SISS",
+      url: "https://www.siss.gob.cl/589/w3-article-19503.html",
+    },
+    {
+      titulo: "Boletín N.º 17.877-33, tramitación de la reforma — Cámara de Diputadas y Diputados",
+      url: "https://www.camara.cl/legislacion/proyectosdeley/tramitacion.aspx?prmBOLETIN=17877-33&prmID=18533",
+    },
+    {
+      titulo: "DFL MOP N.º 382, Ley General de Servicios Sanitarios, arts. 35, 39, 41 y 53 — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=5545&idVersion=2026-04-21",
+    },
+    {
+      titulo: "Decreto MOP N.º 50/2002, RIDAA, arts. 2, 52 y 91 — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=207101",
+    },
+    {
+      titulo: "Decreto N.º 236, Reglamento General de Alcantarillados Particulares, art. 4 — Biblioteca del Congreso Nacional",
+      url: "https://www.bcn.cl/leychile/navegar?idNorma=171085",
+    },
+    {
+      titulo: "Direcciones regionales de la DOH — Ministerio de Obras Públicas",
+      url: "https://doh.mop.gob.cl/direccion-de-doh/",
+    },
+    {
+      titulo: "Oficinas regionales y convenios comunales — SISS",
+      url: "https://www.siss.gob.cl/589/w3-propertyvalue-9018.html",
+    },
+    {
+      titulo: "Directorio regional de SEREMI de Salud — Minsal",
+      url: "https://www.minsal.cl/secretarias-regionales-ministeriales-de-salud/",
+    },
+    {
+      titulo: "Foto de portada recortada: Estanque APR La Palma, Quillota, Carlos Figueroa Rojas (CC BY-SA 4.0) — Wikimedia Commons",
+      url: "https://commons.wikimedia.org/wiki/File:Agua_potable_rural,_La_Palma_20211101_06.jpg",
+    },
+  ],
+  articulosRelacionados: [7, 13, 15],
+  contenido: `La **Ley N.º 20.998** regula el agua potable y el saneamiento rural en Chile. Se publicó el 14 de febrero de 2017 y **rige desde el 20 de noviembre de 2020**. La ley establece quién puede operar un servicio, en qué área, con qué obligaciones y cómo se fiscaliza. En diciembre de 2026 siguen en implementación la primera fijación tarifaria y la fiscalización de los operadores del segmento menor. El **Decreto MOP N.º 159**, publicado el 25 de febrero de 2026, reglamentó la aplicación gradual de los incrementos que resulten de la primera fijación de tarifas.
+
+## ¿Qué cambió de APR a Servicios Sanitarios Rurales?
+
+APR es la denominación tradicional de Agua Potable Rural. El régimen de **Servicios Sanitarios Rurales (SSR)** comprende cuatro etapas, según el artículo 7 de la ley.
+
+- **Producción de agua potable.** Captación y tratamiento.
+- **Distribución de agua potable.** Almacenamiento, cuando corresponde, y conducción hasta el inmueble.
+- **Recolección de aguas servidas.** Conducción para tratamiento y disposición, con alternativas descentralizadas previstas en la ley.
+- **Tratamiento y disposición final.** Depuración, disposición y manejo de los lodos conforme a las normas aplicables.
+
+Por regla general, el servicio lo presta un **comité o una cooperativa** con licencia del Ministerio de Obras Públicas (MOP). Excepcionalmente, la ley permite otro operador autorizado. La licencia define el área y las etapas del servicio. Al otorgar la licencia de distribución, el MOP también otorga la de recolección, cuya prestación se exige cuando la Subdirección aprueba la puesta en operación de las redes. Para saber si un predio tiene alcantarillado disponible, hay que pedir el pronunciamiento del operador sobre esa etapa.
+
+El **servicio primario** cubre el uso doméstico en los términos de la ley y el reglamento. El **servicio secundario** corresponde a usos que exceden ese ámbito y procede cuando el operador garantiza la cobertura del primario. Una actividad productiva debe declarar su uso y demanda para que se evalúe la capacidad disponible.
+
+## ¿Qué deben revisar los comités y cooperativas?
+
+Los comités y cooperativas APR que operaban al entrar en vigencia la ley fueron reconocidos como titulares por el segundo artículo transitorio. El período adicional para su incorporación al Registro de Operadores venció el **20 de noviembre de 2024**. Si un operador existente sigue fuera del registro, los efectos de su licencia se suspenden hasta que se inscriba. Puede solicitar la inscripción con asistencia de la Subdirección, acreditando su situación conforme al marco vigente.
+
+La licencia es indefinida. Cada cinco años, el titular debe acreditar ante la Subdirección las condiciones del artículo 17, entre ellas calidad, cantidad y continuidad del agua, fondo de garantía y plan de inversiones cuando corresponda. En la operación diaria, el artículo 40 exige que se preste el servicio según la factibilidad técnica y económica y que se cumplan las condiciones de calidad y continuidad. El artículo 41 obliga a conservar, mantener, reparar y reponer la infraestructura según corresponda.
+
+Para preparar esa revisión, conviene reunir la inscripción y el decreto de licencia, el área y segmento asignados, los antecedentes de la directiva, el inventario y las mantenciones, los análisis de calidad, los registros de interrupciones y las obras necesarias para ampliar capacidad. El operador debe conocer también qué parte de sus ingresos se destina a operación, mantención y reposición. El artículo 42 establece un fondo de reposición y reinversión para los operadores medianos y mayores.
+
+## ¿Quién fiscaliza y desde cuándo?
+
+La **Subdirección de Servicios Sanitarios Rurales**, en la Dirección de Obras Hidráulicas del MOP, administra el registro y apoya la formalización y la gestión técnica. La **Superintendencia de Servicios Sanitarios (SISS)** regula y fiscaliza la prestación dentro de sus atribuciones. La **SEREMI de Salud** mantiene sus competencias sanitarias, incluidas las relativas a la calidad del agua para consumo humano.
+
+El artículo vigésimo transitorio fija el calendario de fiscalización de la SISS, según la clasificación oficial de cada operador.
+
+- **Segmento mayor.** Desde el 20 de noviembre de 2024.
+- **Segmento mediano.** Desde el 20 de noviembre de 2025.
+- **Segmento menor.** Desde el 20 de noviembre de 2027. Durante la preparación, la SISS puede realizar visitas preventivas, diagnósticos y capacitaciones en coordinación con la Subdirección.
+
+El calendario se refiere a las facultades de fiscalización y sanción que la ley encomienda a la SISS. Las exigencias sanitarias de calidad del agua y las competencias de la autoridad sanitaria siguen siendo aplicables.
+
+## ¿Cuándo se aplican las nuevas tarifas?
+
+La SISS realiza los estudios de tarifas por operador y la fijación se formaliza mediante decreto tarifario del Ministerio de Economía. Para los medianos y mayores comprendidos en el artículo cuarto transitorio, la primera fijación debe realizarse dentro de los cinco años contados desde el 20 de noviembre de 2024. Hay que revisar el calendario regional y la resolución aplicable a cada servicio.
+
+Para el segmento menor, el mismo artículo prevé el inicio del proceso desde **noviembre de 2027** para los operadores con **más de 150 arranques** y desde **noviembre de 2029** para los de **menos de 150**, según el número al momento de publicación de la ley. Para un caso de exactamente 150 arranques, conviene consultar el calendario aplicable a la SISS, porque la redacción del artículo usa ambos umbrales de forma estricta.
+
+Mientras no entre en vigor la primera tarifa fijada, se aplican los precios y reajustes en los términos del artículo cuarto transitorio. El Decreto MOP N.º 159 regula cómo se escalonan las alzas que resulten de esa primera fijación en comités y cooperativas. Para entender un cambio en la cuenta, identifica el decreto de tu operador, desde cuándo rige y en qué etapa de aplicación se encuentra.
+
+## ¿Cómo se solicita factibilidad para un terreno o proyecto?
+
+1. **Identifica al operador y el área.** Consulta el Registro de Operadores del MOP y pide el plano del área de servicio o su identificación en la licencia. La cercanía física a una tubería es solo un antecedente.
+2. **Pide factibilidad por escrito.** Entrega al operador la identificación del predio, el uso y la demanda estimada. Solicita que se pronuncie sobre agua potable y sobre la descarga de aguas servidas cuando corresponda. El artículo 47 del reglamento regula el certificado y sus antecedentes mínimos.
+3. **Revisa las condiciones antes de proyectar.** Verifica el punto de conexión, capacidad, plazos, obras y servidumbres. Si se plantean aportes financieros o en obras, pide su fundamento y la aprobación de la Subdirección en los casos del artículo 48 del reglamento. Si hay discrepancias sobre las condiciones de prestación, el artículo 40 prevé que la SISS resuelva previa consulta a la Subdirección.
+4. **Define la alternativa para el servicio que falte.** Si el operador confirma que no existe cobertura o capacidad, revisa la posibilidad de una solución particular y sus permisos ante la autoridad competente. El artículo 43 distingue el mantenimiento y reposición del arranque y la unión domiciliaria, de cargo del operador, de las instalaciones interiores, de cargo del propietario.
+
+**Ejemplo.** Una propiedad rural puede tener factibilidad de agua potable y carecer de alcantarillado en operación. El proyecto debe usar el punto de conexión indicado para el agua y evaluar por separado una solución de aguas servidas autorizable. Si tampoco hay factibilidad de agua potable, se debe analizar una fuente autorizada y, cuando corresponda, el diseño y la aprobación de un sistema particular.
+
+## ¿En qué se diferencia una conexión rural de una urbana?
+
+En una **concesión urbana**, el prestador es una empresa sanitaria y el alcance de la prestación se consulta en su territorio operacional. En un **SSR**, el prestador es el operador licenciado y la cobertura se comprueba en el área de servicio y en las etapas autorizadas. Una comuna puede tener una concesionaria urbana y varios SSR, cada uno con su propia área. Para un predio, la pregunta práctica es quién presta el servicio de agua potable y quién presta el de recolección en esa ubicación.
+
+- **Régimen urbano.** El artículo 39 del DFL MOP N.º 382 fija para el propietario de un inmueble urbano edificado que enfrenta una red pública un plazo de **seis meses para el arranque de agua potable** y **doce meses para la unión domiciliaria de alcantarillado**, desde la puesta en explotación de las redes o la notificación de la concesionaria, según corresponda. La habilitación inicial es a costa del propietario.
+- **Régimen SSR.** El artículo 46 de la Ley 20.998 obliga a conectarse cuando el inmueble está **dentro del área de servicio** y el operador declara **factibilidad técnica positiva para la red centralizada**. El certificado rural, regulado por los artículos 46 y 47 de su reglamento, indica el punto de conexión de agua y el de descarga de aguas servidas, si corresponde, además de las condiciones del proyecto. El reglamento fija 30 días corridos para emitir el certificado, ampliables por otros 30 si es necesario. Ese plazo corresponde al trámite de factibilidad.
+
+## ¿Debe habilitarse el alcantarillado rural y hay un plazo para construirlo?
+
+El artículo 7 de la Ley 20.998 dispone que el MOP otorga conjuntamente las licencias de distribución de agua potable y de recolección de aguas servidas cuando se solicita la primera. La recolección es **exigible una vez que la Subdirección de SSR aprueba la puesta en operación de las redes**. El segundo transitorio establece la misma condición para los APR existentes a los que se les formalicen ambas etapas.
+
+La ley **no fija una fecha nacional única** para construir alcantarillado en todas las localidades que aún carecen de red. El artículo 20 pide, para la solicitud de licencia, un cronograma de obras proyectadas a cinco años y un plan de inversiones cuando corresponda. Para conocer la fecha de una localidad, consulta con el operador y la Subdirección Regional si existe un proyecto aprobado, qué sector abarca, qué etapa contempla y si hay una fecha confirmada para su entrada en operación. El horizonte del cronograma y el plazo para emitir factibilidad corresponden a hitos distintos.
+
+Cuando falta factibilidad de conexión centralizada, el artículo 46 permite que el proyecto SSR considere **soluciones descentralizadas**. Una solución particular del inmueble requiere revisar por separado sus autorizaciones sanitarias. La Ley 20.998 contempla tanto redes como soluciones descentralizadas dentro del régimen rural, con las condiciones del proyecto que corresponda.
+
+## ¿Dónde termina la red del prestador y quién repara?
+
+### Agua potable
+
+**En urbano**, el artículo 53 del DFL N.º 382 y el artículo 2 del RIDAA definen el arranque desde la matriz hasta la **llave de paso inmediatamente posterior al medidor, incluida**. La red interior comienza a la salida de esa llave. El artículo 52 del RIDAA dispone que el medidor se ubique junto a la línea oficial, a la entrada, cuando sea posible, y que quede accesible para su lectura.
+
+**En un SSR**, el artículo 43 de la Ley 20.998 asigna al operador la mantención y reposición del arranque, y al propietario la de las instalaciones interiores. El artículo 39 letra e) del reglamento rural precisa que el costo de mantención del arranque llega **hasta el medidor, incluido**. Si la falla está en la llave inmediatamente posterior al medidor, revisa el plano aprobado y pide al operador que identifique el componente y aclare su responsabilidad según el régimen aplicable. Para la ubicación, el artículo 45 letra i) del reglamento rural exige que el medidor quede protegido y disponible para una lectura fácil. En los casos calificados de varios arranques o uniones que regula el artículo 46, se consulta un medidor general junto a la línea oficial de entrada.
+
+### Alcantarillado
+
+**En urbano y en un SSR**, la unión domiciliaria llega desde el empalme al colector hasta la **última cámara de inspección domiciliaria, excluida**. Esa cámara, la más próxima al colector en el sentido de evacuación, forma parte de la instalación privada. El prestador mantiene la unión y el propietario mantiene la cámara y el tramo interior. El límite puede estar dentro del terreno y se identifica por las piezas y el trazado, aunque no coincida con el deslinde.
+
+El **artículo 91 del RIDAA** prevé la última cámara dentro del predio, en un punto accesible y normalmente a **no más de 1 m de la línea oficial de cierro**. Permite una distancia mayor con autorización técnica y contempla casos calificados en la vía pública bajo condiciones municipales. El reglamento rural remite a la última cámara del RIDAA para fijar el límite de mantención. En un SSR, confirma el emplazamiento y la cota en el proyecto aprobado y en el certificado de factibilidad antes de construir o mover la cámara.
+
+### Qué hacer ante una falla
+
+En un SSR, los artículos 41 y 43 de la ley y el artículo 39 del reglamento regulan conservación, reparación y reposición. Los trabajos del operador siguen las normas e instrucciones de la Subdirección. El usuario debe permitir el acceso para revisar, reparar o reemplazar el arranque e inspeccionar la unión domiciliaria. Si para ese trabajo hay que retirar y reponer obras construidas dentro del cierro, el artículo 45 letra h) del reglamento rural asigna ese costo al usuario. En el régimen urbano, los artículos 35 y 41 del DFL N.º 382 regulan, respectivamente, la mantención por el prestador y la remoción y restitución a cargo del usuario en ese supuesto.
+
+Si hay una fuga en el arranque o una obstrucción en la unión, avisa al operador o concesionaria. Si el problema está en una tubería interior o en la última cámara, corresponde al propietario. Cuando el punto de falla es incierto, pide primero una inspección que identifique el tramo afectado.
+
+## Si construyen una red frente a mi predio, ¿debo conectarme y retirar la fosa?
+
+**En un SSR, sí debes conectarte cuando el predio está dentro del área de servicio y el operador declara factibilidad técnica positiva de conexión al sistema centralizado.** En alcantarillado, verifica además que la puesta en operación de la red esté aprobada. Una tubería recién instalada frente al predio puede seguir en construcción, en pruebas o pendiente de puesta en servicio. Pide por escrito el certificado, la fecha de habilitación y las condiciones del empalme.
+
+El **artículo 4 del Decreto N.º 236** se refiere al alcantarillado público construido y declarado en explotación. Dentro de su radio de servicio, obliga a **conectar los desagües y clausurar** el sistema particular de disposición de aguas servidas. Para una red de recolección SSR, revisa conjuntamente la obligación de conexión de la Ley 20.998, el estado de la red y la resolución sanitaria de la solución particular. Coordina con el operador y la SEREMI cómo y cuándo dejarla fuera de servicio. El alcance material de la clausura, por ejemplo el sellado o retiro, se define conforme a las condiciones sanitarias aplicables al sistema existente.
+
+## ¿A quién consultar según la región o comuna?
+
+- **Comité o cooperativa SSR, o concesionaria urbana.** Es el primer contacto en la localidad para pedir cobertura, factibilidad, empalmes y atención de fallas. Busca el SSR en el Registro de Operadores del MOP y confirma su área de servicio. Una comuna puede tener varios operadores.
+- **DOH y Subdirección de SSR del MOP.** La Subdirección Nacional lleva el registro y coordina los programas. Hay una Subdirección Regional de SSR en cada región, conforme al artículo 72 de la Ley 20.998. Es la referencia para licencias, áreas de servicio, proyectos y puesta en operación de redes rurales.
+- **SISS.** Tiene oficinas regionales que atienden consultas y reclamos sobre prestación y fiscalización, según las atribuciones y el calendario del segmento. El directorio también indica los puntos comunales que atienden mediante convenio, donde existen.
+- **SEREMI de Salud.** La autoridad sanitaria de la región aborda la vigilancia sanitaria y las autorizaciones que correspondan a los sistemas particulares. Es el contacto para revisar las condiciones de clausura de una fosa u otra solución autorizada.
+- **Municipalidad y Dirección de Obras Municipales (DOM).** Actúan en la comuna en los trámites de edificación y recepción, y en las autorizaciones municipales que correspondan para obras en la vía pública. La factibilidad sanitaria se solicita al prestador competente.
+
+## ¿Hay una nueva reforma a la ley rural?
+
+El proyecto del **Boletín N.º 17.877-33** busca modernizar el régimen. Al **5 de diciembre de 2026**, la ficha del Congreso lo mantiene en **primer trámite constitucional en el Senado**, con aprobación en general y tramitación de indicaciones. Para revisar las obligaciones de un operador hoy, aplica la Ley 20.998 vigente, sus reglamentos y los actos correspondientes al servicio. La aprobación en general es una etapa legislativa.
+
+En **ADDSYS** podemos evaluar la demanda, la infraestructura y las alternativas de conexión o de abastecimiento particular. Con esos antecedentes, podemos diseñar las obras de agua potable y aguas servidas que correspondan y coordinar su implementación conforme a la factibilidad y las autorizaciones del proyecto.`,
+},
 
 ];
