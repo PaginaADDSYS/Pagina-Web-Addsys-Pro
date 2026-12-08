@@ -8,16 +8,16 @@ const homeWaterProjects = [
   {
     id: "potable",
     label: "Agua potable",
-    src: "/Images/F_OB/Carr30.jpg",
-    alt: "Estanques, bomba y tuberías de un sistema particular rural de agua potable",
-    position: "50% 50%",
+    src: "/Images/F_OB/Grid2.jpg",
+    alt: "Seis bombas verticales numeradas de una planta elevadora de agua potable",
+    position: "50% 58%",
   },
   {
     id: "servidas",
     label: "Aguas servidas",
-    src: "/Images/106.jpeg",
-    alt: "Unión de tuberías de aguas servidas en una excavación para conectar a la red pública",
-    position: "50% 50%",
+    src: "/Images/F_OB/Carr12.jpg",
+    alt: "Cámaras de inspección y tuberías de aguas servidas en una excavación de obra",
+    position: "50% 43%",
   },
 ] as const;
 
