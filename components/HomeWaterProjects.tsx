@@ -8,16 +8,16 @@ const homeWaterProjects = [
   {
     id: "potable",
     label: "Agua potable",
-    src: "/Images/F_OB/Grid2.jpg",
-    alt: "Seis bombas verticales numeradas de una planta elevadora de agua potable",
-    position: "50% 58%",
+    src: "/Images/Hero/potable-2026-12-14.jpg",
+    alt: "Estanques, tuberías azules y tablero eléctrico de un sistema particular de agua potable",
+    position: "50% 47%",
   },
   {
     id: "servidas",
     label: "Aguas servidas",
-    src: "/Images/F_OB/Carr12.jpg",
-    alt: "Cámaras de inspección y tuberías de aguas servidas en una excavación de obra",
-    position: "50% 43%",
+    src: "/Images/Hero/servidas-2026-12-14.jpg",
+    alt: "Acceso verde y grava en una excavación del sistema de alcantarillado de Tromen",
+    position: "50% 39%",
   },
 ] as const;
 
