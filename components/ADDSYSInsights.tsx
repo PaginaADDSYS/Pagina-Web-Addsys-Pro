@@ -282,14 +282,14 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         id="insight-destacado"
         aria-labelledby="insight-destacado-titulo"
         tabIndex={-1}
-        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 focus:outline-none max-md:min-h-[calc(100dvh_-_5rem)] md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21"
+        className="relative z-20 mx-auto max-w-7xl scroll-mt-20 px-4 pb-8 pt-4 focus:outline-none max-md:min-h-[calc(100dvh_-_5rem)] md:scroll-mt-0 md:px-6 md:pb-16 md:pt-21 lg:pb-12 lg:pt-23"
       >
-        <div className="mb-3 text-center md:mb-5">
-          <span className="hidden items-center rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-sky-700 md:inline-flex">
+        <div className="mb-3 text-center md:mb-5 lg:mb-4">
+          <span className="hidden items-center rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-sky-700 md:inline-flex lg:py-1">
             ADDSYS INSIGHTS
           </span>
 
-          <h3 id="insight-destacado-titulo" className="text-xl font-bold text-slate-800 md:mt-2 md:text-4xl">
+          <h3 id="insight-destacado-titulo" className="text-xl font-bold text-slate-800 md:mt-2 md:text-4xl lg:text-3xl">
             Ingeniería que comparte conocimiento
           </h3>
 
@@ -302,7 +302,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:rounded-[28px] md:shadow-[0_20px_60px_rgba(15,23,42,0.10)]">
           <div className="grid lg:grid-cols-2">
             {/* Imagen */}
-            <div className="relative aspect-video overflow-hidden md:aspect-auto md:min-h-[380px] lg:min-h-[450px]">
+            <div className="relative aspect-video overflow-hidden md:aspect-auto md:min-h-[380px] lg:min-h-[350px] xl:min-h-[360px]">
               <Image
                 src={destacada.imagen}
                 alt={destacada.titulo}
@@ -321,27 +321,27 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
             </div>
 
             {/* Contenido */}
-            <div className="flex flex-col justify-center p-4 md:p-10 lg:p-12">
+            <div className="flex flex-col justify-center p-4 md:p-10 lg:p-6 xl:px-8">
               <span className="inline-flex w-fit rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 md:px-4 md:py-2 md:text-sm">
                 {destacada.categoria}
               </span>
 
-              <h4 className="mt-2.5 text-[1.375rem] font-bold leading-tight text-slate-800 md:mt-5 md:text-4xl">
+              <h4 className="mt-2.5 text-[1.375rem] font-bold leading-tight text-slate-800 md:mt-5 md:text-4xl lg:mt-3 lg:text-3xl">
                 {destacada.titulo}
               </h4>
 
-              <p className="mt-2 text-sm leading-5 text-slate-600 md:mt-5 md:text-lg md:leading-7">
+              <p className="mt-2 text-sm leading-5 text-slate-600 md:mt-5 md:text-lg md:leading-7 lg:mt-3 lg:text-base lg:leading-6">
                 {destacada.resumen}
               </p>
 
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 md:mt-7 md:gap-5 md:text-sm md:text-slate-500">
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 md:mt-7 md:gap-5 md:text-sm md:text-slate-500 lg:mt-4">
                 <span>📅 {destacada.fecha}</span>
                 <span>⏱ {destacada.tiempoLectura}</span>
               </div>
 
               <Link
                 href={`/insights/${destacada.id}`}
-                className="mt-3 inline-flex min-h-11 w-fit items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-sky-700 hover:shadow-xl md:mt-7 md:rounded-2xl md:px-8 md:py-4 md:text-base md:hover:scale-105"
+                className="mt-3 inline-flex min-h-11 w-fit items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-sky-700 hover:shadow-xl md:mt-7 md:rounded-2xl md:px-8 md:py-4 md:text-base md:hover:scale-105 lg:mt-4 lg:py-3"
               >
                 Leer artículo →
               </Link>
