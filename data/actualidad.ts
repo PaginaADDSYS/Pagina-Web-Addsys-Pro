@@ -4729,4 +4729,74 @@ El proyecto del **Boletín N.º 17.877-33** busca modernizar el régimen. Al **5
 En **ADDSYS** podemos evaluar la demanda, la infraestructura y las alternativas de conexión o de abastecimiento particular. Con esos antecedentes, podemos diseñar las obras de agua potable y aguas servidas que correspondan y coordinar su implementación conforme a la factibilidad y las autorizaciones del proyecto.`,
 },
 
+{
+  id: 17,
+  categoria: "ADDSYS Insights",
+  titulo: "¿Cuándo rehabilitar un alcantarillado con manga CIPP y cuándo reemplazar la tubería?",
+  tituloSEO: "Alcantarillado sin zanja en Chile: manga CIPP o reemplazo",
+  resumen: "Cómo elegir entre manga curada en sitio y reemplazo de tuberías de alcantarillado según la inspección, la pendiente, la capacidad y la continuidad del servicio.",
+  imagen: "/img_pub_17.jpg",
+  fecha: "13 de diciembre de 2026",
+  fechaISO: "2026-12-13",
+  fechaPublicacionISO: "2026-12-13T23:51:01-03:00",
+  tiempoLectura: "6 min de lectura",
+  destacada: false,
+  fuentes: [
+    { titulo: "U.S. EPA · Ficha técnica sobre rehabilitación de alcantarillado sin zanja", url: "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1001QU7.TXT" },
+    { titulo: "NASSCO · Matriz de tecnologías para alcantarillado gravitacional", url: "https://nassco.org/pipeline-rehabilitation-matrix-2025" },
+    { titulo: "Austin Water · Proyecto Greater South Creek", url: "https://www.austintexas.gov/water/greater-south-creek-wastewater-pipeline-renewal" },
+    { titulo: "Biblioteca del Congreso Nacional · RIDAA, Decreto MOP N.º 50", url: "https://www.bcn.cl/leychile/navegar?idNorma=207101" },
+    { titulo: "Biblioteca del Congreso Nacional · Ley General de Servicios Sanitarios, DFL MOP N.º 382", url: "https://www.bcn.cl/leychile/navegar?idNorma=5545&idVersion=2026-04-21" },
+    { titulo: "NASSCO · Reemplazo sin zanja por fractura, corte o trituración", url: "https://nassco.org/trenchless-technology/rehabilitation/pipe-rehabilitation?scLang=en" },
+  ],
+  articulosRelacionados: [8, 12, 16],
+  contenido: `La **manga curada en sitio (CIPP)** conviene cuando la tubería de alcantarillado conserva un trazado y una pendiente útiles, su interior admite la instalación de la manga y el diámetro resultante puede transportar el caudal del proyecto. Si el problema exige **corregir una contrapendiente, sortear un colapso o ampliar una capacidad que el revestimiento no puede entregar**, corresponde comparar una reparación localizada, un reemplazo o un trazado nuevo. La decisión se toma por tramo, después de inspeccionarlo.
+
+## ¿Qué hace una manga CIPP?
+
+La manga es un tubo flexible impregnado con resina que se introduce en la conducción existente y se endurece en su interior. Según el sistema, el curado puede efectuarse con calor o mediante luz. El revestimiento forma un conducto ajustado a la tubería existente y su espesor se define en el diseño para las condiciones del tramo. Habitualmente se aprovechan cámaras o puntos de acceso, lo que puede evitar una zanja continua.
+
+El revestimiento sigue el trazado y la pendiente existentes. También ocupa parte del diámetro interior. Una pared más lisa puede favorecer el escurrimiento y el sellado de infiltraciones puede reducir los aportes al colector. La capacidad se debe verificar con el diámetro, la rugosidad y el caudal de diseño. La ficha de la EPA y la matriz técnica de NASSCO describen estas limitaciones para alcantarillado gravitacional.
+
+## ¿Qué conviene inspeccionar antes de decidir?
+
+1. **Localización y trazado.** Identificar las cámaras, el sentido del flujo, el material, el diámetro y las conexiones activas. Contrastar los planos con lo observado en terreno.
+2. **Estado del tramo.** Tras la limpieza, registrar con una cámara de inspección las grietas, las juntas desplazadas, las raíces, las infiltraciones, las deformaciones y los puntos con agua acumulada. Dejar constancia de los sectores que la cámara no pudo recorrer.
+3. **Pendiente y capacidad.** Levantar las cotas de fondo donde corresponda, revisar las depresiones y comprobar si el tramo recibe más caudal del que puede transportar. Un video ayuda a localizar el problema y el levantamiento permite verificar la geometría.
+4. **Condiciones de obra.** Identificar accesos, interferencias con otras redes, uniones y cámaras que deban intervenirse. Definir cómo se mantendrá el servicio y cómo se comprobará cada conexión al terminar.
+
+Un rebalse recurrente puede originarse en una obstrucción, una falla estructural o una sobrecarga. Identificar la causa permite decidir si basta mantener la red o si hace falta intervenirla.
+
+## ¿Cuándo usar manga, excavar o combinar ambos métodos?
+
+### Evaluar CIPP cuando el tramo conserva su geometría
+
+Es candidata una conducción con grietas o juntas con infiltración, pendiente funcional y sección transitable, siempre que el diseño confirme que el revestimiento puede instalarse y soportar las solicitaciones del tramo. También deben existir accesos adecuados y un procedimiento para localizar y reabrir las conexiones activas que la manga cubra.
+
+### Evaluar reemplazo cuando hay que cambiar la geometría
+
+Si el colector presenta un hundimiento que retiene agua, se necesita una intervención que recupere la cota y la pendiente. Una sección colapsada que impide pasar los equipos puede requerir abrir y reconstruir primero ese punto. Una zanja permite cambiar la cama de apoyo, la cota, el diámetro o el trazado donde haga falta. Según el terreno, también se pueden evaluar métodos de reemplazo sin zanja y sus pozos de acceso.
+
+Entre los métodos de **reemplazo sin zanja**, el **cracking o pipe bursting** fractura la tubería existente, desplaza los fragmentos hacia el terreno y arrastra una tubería nueva por el mismo trazado. El **pipe splitting** abre longitudinalmente con cuchillas tuberías dúctiles, como las de acero o hierro dúctil, para instalar el reemplazo. El **pipe reaming** tritura la conducción anterior y retira los fragmentos con el fluido de perforación mientras se instala la nueva tubería. Los tres métodos instalan una conducción nueva. El **CIPP** forma un revestimiento dentro de la existente. La elección depende del material, el suelo, la separación de otras redes y la posibilidad de conservar la pendiente. Según el tramo, pueden requerirse pozos de acceso y excavaciones puntuales para reconectar las uniones domiciliarias.
+
+### Combinar métodos cuando el daño cambia de un tramo a otro
+
+**Ejemplo ilustrativo.** Una cámara registra grietas y entrada de agua entre dos cámaras con pendiente funcional. En el tramo siguiente se confirma un punto bajo por asentamiento. Para el primero se puede evaluar una manga si la verificación hidráulica y estructural es favorable. Para el segundo se puede considerar un reemplazo localizado que corrija la cota. El alcance debe incluir las conexiones activas, los accesos y la reposición de las superficies afectadas.
+
+**Caso documentado.** En Greater South Creek, Austin Water informó que combinaría manga CIPP en alrededor de **1.235 m** de colector existente con unos **137 m** de tubería nueva instalada en zanja. El proyecto incluye recuperar cámaras e incorporar otras nuevas. La ficha del operador describe el alcance de obra y su inicio en 2026. El ejemplo muestra cómo presupuestar por tramo y considerar también los accesos.
+
+## ¿Cómo se mantiene el servicio y qué se verifica al recibir la obra?
+
+Antes de intervenir, definir con el operador cómo se manejarán los caudales del tramo mientras esté fuera de servicio. Cuando se requiera un desvío temporal, dimensionarlo para los caudales previstos y prever el respaldo que corresponda. Identificar a los usuarios y conexiones afectados, coordinar las ventanas de trabajo y confirmar que el flujo tenga una descarga autorizada.
+
+Para recibir la obra, comparar las grabaciones antes y después, verificar que las conexiones activas queden abiertas, revisar la terminación en cámaras y comprobar los ensayos y registros de curado exigidos por el proyecto. En los sectores reemplazados, verificar cotas, pendiente y las pruebas especificadas. El acta debe identificar qué se rehabilitó, qué se reemplazó y qué se verificó.
+
+## ¿A quién corresponde intervenir en Chile?
+
+En el **régimen urbano**, el artículo 2 del RIDAA distingue la instalación domiciliaria, que incluye la última cámara del inmueble, de la unión domiciliaria que llega desde el empalme con el colector hasta esa cámara, excluida. El artículo 40 del DFL MOP N.º 382 asigna el mantenimiento de las instalaciones interiores al propietario y el de la unión domiciliaria al prestador. Si el origen de la falla es incierto, conviene identificar el tramo antes de contratar la intervención.
+
+Para redes públicas, coordina con el prestador las condiciones de trabajo, continuidad y recepción. Si se ocupará la vía pública, confirma las autorizaciones que correspondan a esa ubicación, incluso cuando la técnica evite abrir una zanja continua. En un servicio sanitario rural, verifica el alcance con el operador y el proyecto aprobado.
+
+En **ADDSYS** podemos evaluar una instalación en operación, identificar el origen de las fallas y comparar alternativas de mantenimiento, rehabilitación o reemplazo. Con el diagnóstico, podemos definir qué tramos conviene conservar y cuáles necesitan una intervención, con criterios de continuidad y verificación en terreno.`,
+},
 ];
