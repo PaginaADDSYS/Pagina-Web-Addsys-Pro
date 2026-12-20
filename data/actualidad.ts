@@ -1331,6 +1331,8 @@ Dependiendo del proyecto, pueden evaluarse métodos constructivos que reduzcan l
 
 En determinados casos es posible considerar atraviesos mediante perforación u otros sistemas sin zanja.
 
+Para colectores existentes, consulta [cuándo rehabilitar con manga CIPP y cuándo reemplazar la tubería](/insights/17).
+
 Sin embargo, utilizar una tecnología de este tipo no elimina automáticamente la necesidad de permisos.
 
 La solución debe seguir siendo revisada y autorizada por las instituciones correspondientes.
@@ -4707,6 +4709,8 @@ El **artículo 91 del RIDAA** prevé la última cámara dentro del predio, en un
 En un SSR, los artículos 41 y 43 de la ley y el artículo 39 del reglamento regulan conservación, reparación y reposición. Los trabajos del operador siguen las normas e instrucciones de la Subdirección. El usuario debe permitir el acceso para revisar, reparar o reemplazar el arranque e inspeccionar la unión domiciliaria. Si para ese trabajo hay que retirar y reponer obras construidas dentro del cierro, el artículo 45 letra h) del reglamento rural asigna ese costo al usuario. En el régimen urbano, los artículos 35 y 41 del DFL N.º 382 regulan, respectivamente, la mantención por el prestador y la remoción y restitución a cargo del usuario en ese supuesto.
 
 Si hay una fuga en el arranque o una obstrucción en la unión, avisa al operador o concesionaria. Si el problema está en una tubería interior o en la última cámara, corresponde al propietario. Cuando el punto de falla es incierto, pide primero una inspección que identifique el tramo afectado.
+
+Si la inspección identifica un daño en la tubería de alcantarillado, revisa [cómo decidir entre rehabilitar con manga CIPP y reemplazar el tramo](/insights/17).
 
 ## Si construyen una red frente a mi predio, ¿debo conectarme y retirar la fosa?
 

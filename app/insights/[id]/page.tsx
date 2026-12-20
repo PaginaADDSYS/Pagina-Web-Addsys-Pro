@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 function renderConNegritas(texto: string) {
-  const partes = texto.split(/(\*\*.*?\*\*)/g);
+  const partes = texto.split(/(\*\*.*?\*\*|\[[^\]]+\]\(\/insights\/\d+\))/g);
 
   return partes.map((parte, index) => {
     if (parte.startsWith("**") && parte.endsWith("**")) {
@@ -12,6 +12,16 @@ function renderConNegritas(texto: string) {
         <strong key={index} className="font-semibold text-slate-900">
           {parte.slice(2, -2)}
         </strong>
+      );
+    }
+
+    const enlace = parte.match(/^\[([^\]]+)\]\((\/insights\/\d+)\)$/);
+    if (enlace) {
+      const [, etiqueta, href] = enlace;
+      return (
+        <Link key={index} href={href} className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-900">
+          {etiqueta}
+        </Link>
       );
     }
 

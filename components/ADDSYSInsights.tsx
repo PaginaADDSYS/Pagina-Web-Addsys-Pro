@@ -206,12 +206,16 @@ function InsightsWaves() {
 
 export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLElement> }) {
   const destacada = publicaciones.find((p) => p.destacada);
+  const publicacionesRecientes = [...publicaciones].sort(
+    (a, b) =>
+      Date.parse(b.fechaPublicacionISO ?? b.fechaISO) -
+        Date.parse(a.fechaPublicacionISO ?? a.fechaISO) || b.id - a.id,
+  );
+  const [ultimaPublicacion] = publicacionesRecientes;
 
-  const otrasPublicaciones = publicaciones
-    .filter((p) => p.id !== destacada?.id)
-    .sort((a, b) => b.id - a.id);
+  const otrasPublicaciones = publicacionesRecientes.filter((p) => p.id !== destacada?.id);
 
-  if (!destacada) return null;
+  if (!destacada || !ultimaPublicacion) return null;
 
   return (
     <section
@@ -258,17 +262,12 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                 {" "}
                 Explorar Insights{" "}
               </a>{" "}
-              <a
-                href="#inicio"
-                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-700 transition hover:text-sky-900 max-[359px]:text-sm"
+              <Link
+                href={`/insights/${ultimaPublicacion.id}`}
+                className="inline-flex min-h-11 items-center font-semibold text-sky-700 underline-offset-4 hover:text-sky-900 hover:underline max-[359px]:text-sm"
               >
-                {" "}
-                Conocer ADDSYS{" "}
-                <span className="text-2xl transition-transform duration-300 group-hover:translate-x-1">
-                  {" "}
-                  →{" "}
-                </span>{" "}
-              </a>{" "}
+                Leer la última publicación
+              </Link>{" "}
             </div>{" "}
           </div>{" "}
         </div>
@@ -313,11 +312,6 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
 
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent" />
 
-              <div className="absolute left-6 top-6 hidden md:block">
-                <span className="rounded-full bg-white/90 px-4 py-2 text-xs font-semibold tracking-wide text-sky-700 shadow-lg backdrop-blur">
-                  ACTUALIZADO ESTA SEMANA
-                </span>
-              </div>
             </div>
 
             {/* Contenido */}
@@ -374,11 +368,12 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
               >
                 <Link href={`/insights/${publicacion.id}`}>
                   <div className="relative aspect-[16/9] overflow-hidden">
-                    <img
+                    <Image
                       src={publicacion.imagen}
-                      loading="lazy"
                       alt={publicacion.titulo}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                 </Link>
