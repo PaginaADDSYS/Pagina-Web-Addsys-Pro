@@ -1394,7 +1394,7 @@ export default async function InsightPage({ params }: PageProps) {
         )}
 
         {articulosRelacionados.length > 0 && (
-          <section className="mx-auto mt-10 max-w-3xl">
+          <section id="articulos-relacionados" className="mx-auto mt-10 max-w-3xl scroll-mt-6">
             <h2 className="text-2xl font-bold text-slate-900">Artículos relacionados</h2>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
               {articulosRelacionados.map((articulo) => (

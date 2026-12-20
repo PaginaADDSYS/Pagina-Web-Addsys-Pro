@@ -1426,6 +1426,7 @@ Cuando estas materias se analizan desde el principio, la obra puede ejecutarse c
 En **ADDSYS** abordamos las obras sanitarias integrando ingeniería, coordinación técnica, tramitación y ejecución en terreno, considerando desde las primeras etapas las condiciones reales del proyecto y las exigencias necesarias para que la solución pueda no solo construirse, sino también ser correctamente recibida y puesta en servicio.`,
 
   imagen: "/img_pub_8.png",
+  articulosRelacionados: [17],
 
   destacada: false,
 },
@@ -4622,7 +4623,7 @@ En **ADDSYS** podemos ayudarte a resolver el abastecimiento de agua potable en p
       url: "https://commons.wikimedia.org/wiki/File:Agua_potable_rural,_La_Palma_20211101_06.jpg",
     },
   ],
-  articulosRelacionados: [7, 13, 15],
+  articulosRelacionados: [17, 7, 13, 15],
   contenido: `La **Ley N.º 20.998** regula el agua potable y el saneamiento rural en Chile. Se publicó el 14 de febrero de 2017 y **rige desde el 20 de noviembre de 2020**. La ley establece quién puede operar un servicio, en qué área, con qué obligaciones y cómo se fiscaliza. En diciembre de 2026 siguen en implementación la primera fijación tarifaria y la fiscalización de los operadores del segmento menor. El **Decreto MOP N.º 159**, publicado el 25 de febrero de 2026, reglamentó la aplicación gradual de los incrementos que resulten de la primera fijación de tarifas.
 
 ## ¿Qué cambió de APR a Servicios Sanitarios Rurales?
