@@ -2,6 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
 import { publicaciones } from "@/data/actualidad";
+import miniaturasInsights from "@/data/miniaturas-insights.json";
+
+const miniaturas: Partial<Record<string, string>> = miniaturasInsights;
+
+function PortadaTarjeta({ original, titulo }: { original: string; titulo: string }) {
+  const miniatura = miniaturas[original];
+
+  return (
+    // Las variantes se sirven directamente como archivos estáticos.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={miniatura ? `${miniatura}-800.webp` : original}
+      srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
+      sizes={miniatura ? "(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)" : undefined}
+      alt={titulo}
+      loading="lazy"
+      decoding="async"
+      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  );
+}
 
 function InsightsNetwork() {
   return (
@@ -368,13 +389,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
               >
                 <Link href={`/insights/${publicacion.id}`}>
                   <div className="relative aspect-[16/9] overflow-hidden">
-                    <Image
-                      src={publicacion.imagen}
-                      alt={publicacion.titulo}
-                      fill
-                      sizes="(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    <PortadaTarjeta original={publicacion.imagen} titulo={publicacion.titulo} />
                   </div>
                 </Link>
 
