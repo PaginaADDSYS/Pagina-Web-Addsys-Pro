@@ -4799,4 +4799,78 @@ Para redes públicas, coordina con el prestador las condiciones de trabajo, cont
 
 En **ADDSYS** podemos evaluar una instalación en operación, identificar el origen de las fallas y comparar alternativas de mantenimiento, rehabilitación o reemplazo. Con el diagnóstico, podemos definir qué tramos conviene conservar y cuáles necesitan una intervención, con criterios de continuidad y verificación en terreno.`,
 },
+{
+  id: 18,
+  categoria: "ADDSYS Insights",
+  titulo: "¿Qué hago si instalan redes nuevas de agua potable o alcantarillado frente a mi propiedad?",
+  tituloSEO: "Redes nuevas frente a tu predio en Chile: conexión y pavimentación",
+  resumen: "Qué hacer si llegan por primera vez redes de agua potable o alcantarillado frente a tu predio, qué cambia entre urbano y rural y qué coordinar antes de pavimentar.",
+  imagen: "/img_pub_18.jpg",
+  fecha: "20 de diciembre de 2026",
+  fechaISO: "2026-12-20",
+  fechaPublicacionISO: "2026-12-20T16:43:34-03:00",
+  tiempoLectura: "7 min de lectura",
+  destacada: false,
+  fuentes: [
+    { titulo: "Biblioteca del Congreso Nacional · DFL MOP N.º 382, arts. 39 a 43 y 53", url: "https://www.bcn.cl/leychile/navegar?idNorma=5545&idVersion=2026-04-21" },
+    { titulo: "Biblioteca del Congreso Nacional · Ley N.º 20.998, arts. 7, 43 y 46", url: "https://www.bcn.cl/leychile/navegar?idNorma=1100197" },
+    { titulo: "Biblioteca del Congreso Nacional · Reglamento de Servicios Sanitarios Rurales, Decreto MOP N.º 50/2019, art. 39 e)", url: "https://www.bcn.cl/leychile/navegar?idNorma=1150724" },
+    { titulo: "Biblioteca del Congreso Nacional · RIDAA, Decreto MOP N.º 50/2002", url: "https://www.bcn.cl/leychile/navegar?idNorma=207101" },
+    { titulo: "Biblioteca del Congreso Nacional · Decreto N.º 236, art. 4", url: "https://www.bcn.cl/leychile/navegar?idNorma=171085" },
+    { titulo: "MINVU · Permiso de rotura y reposición de pavimentos", url: "https://www.minvu.gob.cl/tramite/permiso-de-rotura-y-reposicion-de-pavimentos/" },
+    { titulo: "Ministerio de Obras Públicas · Mejoramiento de servicios rurales en O’Higgins", url: "https://www.mop.gob.cl/mop-invertira-cerca-de-35-mil-millones-en-el-mejoramiento-de-los-servicios-de-agua-potable-rural-en-la-region-de-ohiggins/" },
+    { titulo: "SISS · Arranque domiciliario y llaves de paso en el régimen urbano", url: "https://www.siss.gob.cl/appsiss/historico/w3-article-3811.html" },
+    { titulo: "SISS · Manual de presiones para SSR, límite de responsabilidad de agua potable", url: "https://www.siss.gob.cl/589/articles-19503_Man_Pre_SSR.pdf#page=8" },
+  ],
+  articulosRelacionados: [7, 8, 16],
+  contenido: `Si llega por primera vez **agua potable, alcantarillado o ambos servicios** frente a tu propiedad, pide al prestador que confirme por escrito qué red atenderá tu predio, dónde podrás conectarte y cuándo estará habilitada. Si la calle se va a pavimentar, consulta de inmediato si el proyecto incluye tu arranque o tu unión domiciliaria y qué cruces se pueden ejecutar antes de cerrar la calzada. Conviene coordinar la obra mientras la calle está abierta. La habilitación del servicio y la fecha de pavimentación son hitos distintos.
+
+## ¿Qué conexión necesita mi propiedad?
+
+- **Agua potable (AP).** El **arranque** enlaza la matriz con la instalación del inmueble. Pide el punto de conexión, la ubicación y accesibilidad del medidor y las condiciones de presión. Si hoy te abasteces con un pozo, estanques o camión aljibe, acuerda cómo hacer el cambio y conservar la separación física entre fuentes mientras estén en uso.
+- **Aguas servidas (AS).** La **unión domiciliaria** comunica la última cámara de inspección de la propiedad con el colector. Pide la ubicación y **cota de descarga**. Un predio bajo respecto de la calle puede necesitar adaptar su instalación o proyectar elevación de aguas servidas. Si tienes fosa séptica u otro sistema particular, incluye su transición en el proyecto.
+
+Pide una respuesta para **cada servicio**. El proyecto puede incluir ambos con calendarios distintos o instalar solo uno. Una calle con agua potable habilitada puede seguir sin alcantarillado disponible.
+
+## ¿Qué cambia entre un sector urbano y un servicio sanitario rural?
+
+### Concesión urbana
+
+En un **inmueble urbano edificado** que enfrenta una red pública, el **artículo 39 del DFL MOP N.º 382** establece que el propietario debe instalar a su costa el arranque de agua potable y la unión domiciliaria de alcantarillado, según corresponda. La ley fija **seis meses para agua potable** y **doce meses para alcantarillado**, contados desde la puesta en explotación de la red respectiva o desde la notificación de la concesionaria al propietario. Solicita a la sanitaria el antecedente aplicable a tu predio y la fecha desde la cual cuenta el plazo.
+
+Si el predio está sin edificar o forma parte de una nueva urbanización, verifica el alcance específico del proyecto. Los artículos 42 y 43 del mismo DFL establecen obligaciones del urbanizador. Pide que te indiquen por escrito qué obras vienen incluidas y cuáles quedan por ejecutar en tu propiedad.
+
+### Servicio Sanitario Rural (SSR)
+
+El **artículo 46 de la Ley N.º 20.998** exige conectarse cuando el inmueble está dentro del **área de servicio** y el operador declara **factibilidad técnica positiva** para el sistema centralizado. Solicita el certificado al operador del SSR, habitualmente un comité o cooperativa, y confirma el punto, las condiciones y el calendario por servicio. Los plazos urbanos de seis y doce meses corresponden al artículo 39 del DFL N.º 382. Para el alcantarillado rural, la recolección es exigible una vez aprobada la puesta en operación de la red por la Subdirección de Servicios Sanitarios Rurales, conforme al artículo 7.
+
+Pregunta si quedaste en el padrón de beneficiarios y si la obra incluye el arranque, la unión y el cruce de calle. El **artículo 43** asigna al operador los costos de mantención y reposición del arranque y de la unión, y al propietario los de sus instalaciones interiores. Para una **primera conexión**, confirma separadamente qué financia el proyecto, las obras a tu cargo y los cobros aplicables antes de contratar.
+
+## ¿Quién responde por una falla en el arranque o en la unión domiciliaria?
+
+### Agua potable: la llave después del medidor
+
+- **Sanitaria urbana.** Mantiene el arranque desde la matriz **hasta la primera llave de paso inmediatamente después del medidor, incluida**. La llave de vereda, si existe y forma parte del arranque, también queda a cargo de la sanitaria. La cañería que sigue hacia la vivienda y las demás llaves interiores corresponden al propietario. Así lo establecen los artículos 40 y 53 del DFL MOP N.º 382 y el artículo 2 del RIDAA. La SISS confirma que la sanitaria repara las fugas en la llave inmediatamente posterior al medidor.
+- **Servicio Sanitario Rural (SSR).** El artículo 43 de la Ley N.º 20.998 asigna al operador el mantenimiento y la reposición del arranque. El artículo 39, letra e), de su reglamento fija el límite de mantención **en el medidor, incluido**. La llave separada que se instala inmediatamente después del medidor, hacia la vivienda, y el resto de la instalación interior quedan a cargo del propietario. Una llave de vereda que forme parte del arranque queda del lado del operador.
+
+### Aguas servidas: la última cámara domiciliaria
+
+En **ambos regímenes**, el prestador mantiene la unión domiciliaria desde el colector público hasta la última cámara de inspección del inmueble, **sin incluir esa cámara**. El propietario se encarga de la cámara y la instalación que continúa hacia la vivienda. En la práctica, es la cámara domiciliaria más próxima al colector. Pide que la identifiquen en el plano aprobado, junto con el medidor y las llaves.
+
+## ¿Qué conviene resolver antes de pavimentar?
+
+- **Pide la fecha de cierre de obras bajo la calzada.** Consulta al mandante o administrador de la vía qué tramo se pavimenta, en qué fecha debe quedar liberado y quién coordina los cruces sanitarios.
+- **Confirma si el proyecto llega hasta tu frente.** Solicita a la sanitaria o al SSR un croquis o indicación escrita de los puntos disponibles. Verifica si están incluidos el arranque, la unión domiciliaria y los cruces de calzada o vereda, y quién paga y ejecuta cada tramo.
+- **Revisa el desnivel y el espacio dentro del predio.** Para alcantarillado, compara la cota de descarga con la de la cámara y los desagües interiores. Para agua potable, deja el medidor y las llaves accesibles conforme a lo que apruebe el prestador.
+- **Coordina las obras previas con el prestador y el mandante.** Si la red se habilitará después de pavimentar, consulta qué tramos o cruces pueden quedar ejecutados, protegidos e identificados, y pide respaldo escrito de la solución aprobada. Conserva el croquis y la recepción de las obras.
+- **Si la calle ya está pavimentada, verifica el trámite antes de contratar.** Si hay que intervenir calzada, vereda o solera, confirma con la municipalidad y el organismo a cargo de la vía qué permisos de rotura y reposición corresponden, quién debe solicitarlos y qué reposición se exigirá.
+
+**Ejemplo ilustrativo.** Una vivienda rural usa pozo y fosa. El proyecto instala agua potable este año y deja el alcantarillado para una etapa posterior. Si la calle se pavimentará antes, el propietario puede pedir al SSR y al mandante que confirmen qué cruces incluye la obra actual y cómo prevén atender el alcantarillado futuro. Entretanto, la disposición de aguas servidas sigue dependiendo de la solución particular autorizada.
+
+## ¿Cuándo corresponde dejar de usar la fosa?
+
+El **artículo 4 del Decreto N.º 236** exige conectar los desagües y clausurar los sistemas particulares cuando el alcantarillado público está construido, declarado en explotación y el inmueble queda dentro de su radio de servicio. En un SSR, verifica con el operador la factibilidad y la puesta en operación de la red. Coordina con el prestador y la SEREMI de Salud la secuencia de conexión y clausura. La nueva descarga debe estar habilitada antes de sacar de servicio la solución que hoy ocupa la vivienda.
+
+En **ADDSYS** podemos revisar la factibilidad y las cotas, proyectar las instalaciones del predio y coordinar con el prestador qué trabajos conviene resolver antes de que se pavimente la calle.`,
+},
 ];
