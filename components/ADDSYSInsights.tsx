@@ -285,9 +285,11 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
               </a>{" "}
               <Link
                 href={`/insights/${ultimaPublicacion.id}`}
-                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-700 underline-offset-4 hover:text-sky-900 hover:underline max-[359px]:text-sm"
+                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-700 hover:text-sky-900 max-[359px]:text-sm"
               >
-                Leer la última publicación
+                <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
+                  Leer la última publicación
+                </span>
                 <span aria-hidden="true" className="text-2xl leading-none motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
                   →
                 </span>
