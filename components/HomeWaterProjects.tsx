@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import Image, { getImageProps } from "next/image";
+import { useRef, useState } from "react";
 
 // Cambiar la pareja semanal aquí, junto con sus rótulos y textos alternativos.
 const homeWaterProjects = [
   {
     id: "potable",
     label: "Agua potable",
+    caption: "Sistema particular de agua potable",
     src: "/Images/Hero/potable-2026-12-14.jpg",
     alt: "Estanques, tuberías azules y tablero eléctrico de un sistema particular de agua potable",
     position: "50% 47%",
@@ -15,6 +16,7 @@ const homeWaterProjects = [
   {
     id: "servidas",
     label: "Aguas servidas",
+    caption: "Obra de alcantarillado en Tromen",
     src: "/Images/Hero/servidas-2026-12-14.jpg",
     alt: "Acceso verde y grava en una excavación del sistema de alcantarillado de Tromen",
     position: "50% 39%",
@@ -27,10 +29,54 @@ type WaterProject = (typeof homeWaterProjects)[number];
 const photoSizes =
   "(min-width: 1280px) 592px, (min-width: 768px) calc(50vw - 3rem), (min-width: 640px) calc(100vw - 3rem), (min-width: 359px) calc(100vw - 2.5rem), calc(100vw - 2rem)";
 
+function imageOptions(project: WaterProject) {
+  return {
+    src: project.src,
+    alt: project.alt,
+    sizes: photoSizes,
+    fill: true,
+  };
+}
+
 export default function HomeWaterProjects() {
   const [selectedProject, setSelectedProject] = useState<WaterProject>(
     homeWaterProjects[0],
   );
+  const [pendingProject, setPendingProject] = useState<WaterProject | null>(null);
+  const [hasSwitched, setHasSwitched] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const request = useRef(0);
+
+  async function selectProject(project: WaterProject) {
+    if (project.id === pendingProject?.id) return;
+
+    const requestId = ++request.current;
+    setImageError(false);
+
+    if (project.id === selectedProject.id) {
+      setPendingProject(null);
+      return;
+    }
+
+    setPendingProject(project);
+    const { props } = getImageProps(imageOptions(project));
+    const preview = new window.Image();
+    preview.sizes = props.sizes ?? "";
+    preview.srcset = props.srcSet ?? "";
+    preview.src = props.src;
+
+    try {
+      await preview.decode();
+      if (request.current === requestId) {
+        setHasSwitched(true);
+        setSelectedProject(project);
+      }
+    } catch {
+      if (request.current === requestId) setImageError(true);
+    } finally {
+      if (request.current === requestId) setPendingProject(null);
+    }
+  }
 
   return (
     <section
@@ -44,7 +90,7 @@ export default function HomeWaterProjects() {
             type="button"
             aria-pressed={selectedProject.id === project.id}
             aria-controls="obra-foto-portada"
-            onClick={() => setSelectedProject(project)}
+            onClick={() => void selectProject(project)}
             className={`flex min-h-11 items-center justify-center gap-2 rounded-xl border px-2.5 py-2 text-sm font-semibold leading-snug aria-pressed:shadow-[0_3px_0_currentColor] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current max-[359px]:gap-1 max-[359px]:px-2 ${
               project.id === "potable"
                 ? "border-sky-700/45 bg-sky-50 text-sky-950 hover:bg-sky-100 aria-pressed:border-sky-800 aria-pressed:bg-sky-100"
@@ -65,23 +111,30 @@ export default function HomeWaterProjects() {
       <figure
         id="obra-foto-portada"
         data-category={selectedProject.id}
-        className="home-water-project-card relative isolate mt-3 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100 shadow-sm ring-2 ring-sky-800 ring-offset-2 sm:mt-4 md:aspect-[4/3]"
+        aria-busy={pendingProject !== null}
+        className="home-water-project-card relative isolate mt-3 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100 shadow-lg shadow-sky-950/15 ring-2 ring-sky-800 ring-offset-2 data-[category=servidas]:ring-[#765236] sm:mt-4 md:aspect-[4/3]"
       >
-        <Image
+        <div
           key={selectedProject.id}
-          src={selectedProject.src}
-          alt={selectedProject.alt}
-          fill
-          sizes={photoSizes}
-          loading="eager"
-          fetchPriority={selectedProject.id === "potable" ? "high" : undefined}
-          className="object-cover"
-          style={{ objectPosition: selectedProject.position }}
-        />
+          className={`absolute inset-0 ${hasSwitched ? "home-water-project-enter" : ""}`}
+        >
+          <Image
+            {...imageOptions(selectedProject)}
+            loading="eager"
+            fetchPriority={hasSwitched ? undefined : "high"}
+            className="home-water-project-photo object-cover"
+            style={{ objectPosition: selectedProject.position }}
+          />
+        </div>
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-transparent px-3 pb-3 pt-8 text-sm font-semibold text-white sm:px-4 sm:pb-4">
-          {selectedProject.label}
+          {selectedProject.caption}
         </figcaption>
       </figure>
+      {imageError && (
+        <p role="status" className="mt-2 text-sm text-slate-700">
+          No se pudo cargar la foto. Puedes volver a seleccionarla.
+        </p>
+      )}
     </section>
   );
 }

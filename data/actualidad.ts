@@ -4879,3 +4879,11 @@ El **artículo 4 del Decreto N.º 236** exige conectar los desagües y clausurar
 En **ADDSYS** podemos revisar la factibilidad y las cotas, proyectar las instalaciones del predio y coordinar con el prestador qué trabajos conviene resolver antes de que se pavimente la calle.`,
 },
 ];
+
+export const publicacionesRecientes = [...publicaciones].sort(
+  (a, b) =>
+    Date.parse(b.fechaPublicacionISO ?? b.fechaISO) -
+      Date.parse(a.fechaPublicacionISO ?? a.fechaISO) || b.id - a.id,
+);
+
+export const [ultimaPublicacion] = publicacionesRecientes;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 
 import ADDSYSInsights from "@/components/ADDSYSInsights";
 import ContactForm from "@/components/ContactForm";
@@ -10,6 +11,8 @@ import HomeWaterProjects from "@/components/HomeWaterProjects";
 import SanitaryApproach, { coverageDescription, coverageTitle } from "@/components/SanitaryApproach";
 import ServiceCard from "@/components/ServiceCard";
 import { diagnosticService, newProjectService, operatingServices, projectServices } from "@/data/services";
+
+import { ultimaPublicacion } from "@/data/actualidad";
 
 export default function AddsysWeb() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -287,10 +290,10 @@ export default function AddsysWeb() {
 
             <p className="mt-3 max-w-lg text-[0.9375rem] leading-6 text-slate-700 max-[359px]:leading-5 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
               <span className="sm:hidden">
-                Si tu instalación de agua potable o aguas servidas falla o queda corta, evaluamos qué se puede aprovechar y cómo mejorarla. También diseñamos y ejecutamos ampliaciones u obras nuevas.
+                Si tu instalación de agua potable o aguas servidas falla o queda corta, evaluamos qué se puede aprovechar y cómo mejorarla. Diseñamos, mantenemos y ejecutamos soluciones sanitarias.
               </span>
               <span className="hidden sm:inline">
-                Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Cuando hace falta ampliar o construir, también diseñamos y ejecutamos la solución.
+                Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Diseñamos, mantenemos y ejecutamos soluciones sanitarias.
               </span>
             </p>
 
@@ -312,6 +315,29 @@ export default function AddsysWeb() {
                 <span><span className="hidden sm:inline">Hablar por </span>WhatsApp</span>
               </a>
             </div>
+
+            {ultimaPublicacion && (
+              <Link
+                href={`/insights/${ultimaPublicacion.id}`}
+                prefetch={false}
+                className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-sky-950 px-4 py-3 text-white shadow-sm transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 sm:mt-5"
+              >
+                <div>
+                  <span className="block text-xs font-semibold text-sky-200">
+                    ADDSYS Insights · Última publicación
+                  </span>
+                  <span className="mt-1 block text-sm font-semibold leading-snug sm:text-base">
+                    {ultimaPublicacion.titulo}
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 place-items-center rounded-full bg-sky-800 text-lg"
+                >
+                  ↗
+                </span>
+              </Link>
+            )}
           </div>
 
           <HomeWaterProjects />

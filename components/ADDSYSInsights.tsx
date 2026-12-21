@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
-import { publicaciones } from "@/data/actualidad";
+import { publicaciones, publicacionesRecientes, ultimaPublicacion } from "@/data/actualidad";
 import miniaturasInsights from "@/data/miniaturas-insights.json";
 
 const miniaturas: Partial<Record<string, string>> = miniaturasInsights;
@@ -227,13 +227,6 @@ function InsightsWaves() {
 
 export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLElement> }) {
   const destacada = publicaciones.find((p) => p.destacada);
-  const publicacionesRecientes = [...publicaciones].sort(
-    (a, b) =>
-      Date.parse(b.fechaPublicacionISO ?? b.fechaISO) -
-        Date.parse(a.fechaPublicacionISO ?? a.fechaISO) || b.id - a.id,
-  );
-  const [ultimaPublicacion] = publicacionesRecientes;
-
   const otrasPublicaciones = publicacionesRecientes.filter((p) => p.id !== destacada?.id);
 
   if (!destacada || !ultimaPublicacion) return null;
@@ -285,6 +278,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
               </a>{" "}
               <Link
                 href={`/insights/${ultimaPublicacion.id}`}
+                prefetch={false}
                 className="group inline-flex min-h-11 items-center gap-2 font-semibold text-sky-700 hover:text-sky-900 max-[359px]:text-sm"
               >
                 <span className="underline-offset-4 group-hover:underline group-focus-visible:underline">
