@@ -282,10 +282,16 @@ export default function AddsysWeb() {
       >
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-5 px-5 py-6 max-[359px]:gap-4 max-[359px]:px-4 max-[359px]:pt-5 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
-            <h1 className="text-[clamp(1.625rem,7.7vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[clamp(2rem,5vw,3.5rem)] lg:text-[clamp(2.125rem,3.55vw,3rem)]">
-              <span className="lg:block">Ingeniería sanitaria para</span>{" "}
-              <span className="lg:block">mejorar la infraestructura</span>{" "}
-              <span className="lg:block">que ya tienes</span>
+            <h1 className="text-[clamp(1.375rem,6.3vw,1.625rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[clamp(2rem,5vw,3.5rem)] lg:text-[clamp(2.125rem,3.55vw,3rem)]">
+              <span className="block sm:hidden">
+                <span className="block">Ingeniería sanitaria para</span>{" "}
+                <span className="block">mejorar tu infraestructura</span>
+              </span>
+              <span className="hidden sm:inline">
+                <span className="lg:block">Ingeniería sanitaria para</span>{" "}
+                <span className="lg:block">mejorar la infraestructura</span>{" "}
+                <span className="lg:block">que ya tienes</span>
+              </span>
             </h1>
 
             <p className="mt-3 max-w-lg text-[0.9375rem] leading-6 text-slate-700 max-[359px]:leading-5 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
