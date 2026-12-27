@@ -4878,6 +4878,94 @@ El **artículo 4 del Decreto N.º 236** exige conectar los desagües y clausurar
 
 En **ADDSYS** podemos revisar la factibilidad y las cotas, proyectar las instalaciones del predio y coordinar con el prestador qué trabajos conviene resolver antes de que se pavimente la calle.`,
 },
+{
+  id: 19,
+  categoria: "ADDSYS Insights",
+  titulo: "¿Cómo tratar y desinfectar aguas servidas para reutilizarlas en Chile?",
+  tituloSEO: "Reúso de aguas servidas en Chile: tecnologías, usos y lodos",
+  resumen: "Compara tecnologías de tratamiento secundario y desinfección, usos del agua tratada, aprovechamiento de lodos y opciones de reúso sin alcantarillado público en Chile.",
+  imagen: "/img_pub_19.jpg",
+  fecha: "27 de diciembre de 2026",
+  fechaISO: "2026-12-27",
+  fechaPublicacionISO: "2026-12-27T16:47:19-03:00",
+  tiempoLectura: "9 min de lectura",
+  destacada: false,
+  fuentes: [
+    {"titulo":"SISS · Informe de Gestión del Sector Sanitario 2025, pp. 112–113 y 115–118","url":"https://www.siss.gob.cl/589/w3-article-23735.html"},
+    {"titulo":"SISS · Reúso directo de aguas servidas en el sector urbano en 2025","url":"https://www.siss.gob.cl/589/w3-article-23734.html"},
+    {"titulo":"US EPA · Tecnologías de tratamiento biológico, incluidos SBR, MBBR y MBR","url":"https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002X49.TXT"},
+    {"titulo":"US EPA · Desinfección de aguas servidas en sistemas pequeños","url":"https://www.epa.gov/sites/default/files/2015-06/documents/disinfection_small.pdf"},
+    {"titulo":"US EPA · Desinfección de aguas servidas con ozono","url":"https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=200044E8.TXT"},
+    {"titulo":"US EPA · Criterios de tratamiento y calidad según el uso","url":"https://www.epa.gov/water-research/alternative-water-sources-research"},
+    {"titulo":"US EPA · Referencia técnica sobre reúso avanzado y barreras de tratamiento","url":"https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100TNCB.TXT"},
+    {"titulo":"US EPA · Sistemas descentralizados, humedales y filtros","url":"https://www.epa.gov/septic/types-septic-systems"},
+    {"titulo":"LeyChile · Ley N.º 21.075 sobre aguas grises","url":"https://www.bcn.cl/leychile/navegar?idLey=21075"},
+    {"titulo":"LeyChile · D.S. N.º 40 del Ministerio de Salud, reglamento de aguas grises","url":"https://www.bcn.cl/leychile/navegar?idNorma=1203416"},
+    {"titulo":"INDAP · Manual de reutilización de aguas grises","url":"https://www.indap.gob.cl/sites/default/files/2025-12/Manual-reutilizacion-de-aguas-grises-2025.pdf"},
+    {"titulo":"LeyChile · D.S. N.º 4, manejo de lodos de PTAS","url":"https://www.bcn.cl/leychile/navegar?idNorma=1007456"},
+    {"titulo":"ChileAtiende · Aprobación de proyectos particulares de aguas servidas","url":"https://www.chileatiende.gob.cl/fichas/16614/1/pdf"},
+    {"titulo":"ChileAtiende · Autorización de funcionamiento de sistemas particulares","url":"https://www.chileatiende.gob.cl/fichas/16932/1/pdf"},
+    {"titulo":"Sacyr · Contrato anunciado para suministro a la minería en Antofagasta","url":"https://sacyr.com/-/sacyr-firma-primera-concesion-suministro-agua-industria-minera/prensa"},
+  ],
+  articulosRelacionados: [5, 6, 13, 16],
+  contenido: `Para reutilizar aguas servidas, define primero **qué uso tendrá el agua, qué calidad debe alcanzar y quién operará el sistema**. El tratamiento secundario reduce la materia orgánica y los sólidos. La filtración, la desinfección y otras barreras se eligen según la exposición de las personas y las exigencias del usuario. El **lodo** que se separa durante el proceso se maneja por otra vía y tiene sus propios requisitos de aprovechamiento.
+
+## ¿Qué tratamiento secundario conviene evaluar?
+
+- **Lodos activados y aireación extendida.** La biomasa se mantiene suspendida y luego se separa del agua. La aireación extendida suele evaluarse en plantas compactas de caudal moderado. Revisa el consumo de energía, la capacidad de la clarificación y el retiro programado de lodos.
+- **Reactor secuencial por lotes (SBR).** La reacción y la decantación ocurren en el mismo estanque, en momentos distintos. Puede convenir cuando el aporte es intermitente. Comprueba qué recibe el caudal durante la decantación y qué ocurre si falla la automatización.
+- **Biomasa adherida, como MBBR, biodiscos o filtros biológicos.** Los microorganismos crecen sobre un soporte. El MBBR puede ser una alternativa para ampliar una planta con poco espacio. Aguas abajo hay que resolver la separación de sólidos, incluida la biomasa que se desprende.
+- **Biorreactor de membranas (MBR).** Combina un reactor biológico con membranas que separan la biomasa. Puede ser útil cuando el espacio es limitado o se busca un efluente con pocos sólidos y baja turbidez. Requiere prever limpieza, reposición de membranas y consumo energético.
+- **Lagunas y humedales construidos.** Pueden evaluarse en soluciones de menor escala cuando hay terreno y capacidad de mantenerlas. Su desempeño depende del clima, la carga y el diseño. Un humedal puede complementar una etapa previa. Si el uso final exige más calidad, se agregan las barreras necesarias.
+
+Antes de decidir, compara el caudal y la carga en invierno y verano, el espacio, la disponibilidad de energía y la capacidad del operador. Una tecnología compacta puede facilitar la instalación y, al mismo tiempo, requerir un mantenimiento especializado.
+
+## ¿Qué desinfección elegir?
+
+- **Cloración.** Puede mantener un residual en almacenamiento y distribución si el sistema lo requiere. Hay que controlar la dosis, el tiempo de contacto, el residual y los subproductos. Si existe una descarga de respaldo, revisa sus límites y si requiere decloración.
+- **Radiación ultravioleta (UV).** Desinfecta en el punto de paso, sin dejar un residual protector en el estanque o la red. Su eficacia depende de la calidad del agua que llega al equipo. Considera la turbidez, la transmitancia UV, el estado de las lámparas y la limpieza.
+- **Ozono.** Combina desinfección y oxidación. Puede evaluarse para necesidades específicas y exige equipos especializados, control de gases y personal capacitado. Para una instalación pequeña, compara sus costos y exigencias de operación con los de UV y cloración.
+
+La desinfección reduce el riesgo microbiológico. La remoción de sólidos, nutrientes, sales o sustancias químicas se resuelve con etapas específicas. Para operar un sistema de reúso, define cómo se comprueba cada etapa y qué sucede cuando el agua queda fuera de especificación.
+
+## ¿Para qué se puede usar el agua según el tratamiento?
+
+Los siguientes son **usos candidatos** para evaluar en un proyecto. La calidad requerida y la autorización aplicable dependen del origen del agua, el uso, la exposición y las condiciones de entrega.
+
+- **Riego ornamental o agrícola autorizado.** El tratamiento biológico, la filtración y la desinfección pueden formar parte de la solución. Según el cultivo y el método de riego, revisa además salinidad, sodio, boro, taponamiento y exposición de trabajadores o público. Un jardín de acceso restringido y un parque abierto tienen riesgos distintos.
+- **Descarga de inodoros y urinarios.** En edificios, es un uso contemplado para **aguas grises separadas y tratadas** bajo la normativa chilena. Evalúa filtración, desinfección, estanque y red independiente e identificada. El diseño debe proteger la red de agua potable y resolver el destino de los excedentes.
+- **Usos industriales o mineros.** El usuario debe especificar la calidad en el punto de entrega. Para procesos que requieren baja salinidad, puede evaluarse ósmosis inversa después de un pretratamiento adecuado, con manejo del rechazo. La filtración o la ultrafiltración ayudan a reducir sólidos y turbidez, mientras que el carbón activado puede utilizarse para determinados compuestos orgánicos. La selección depende del proceso y de los resultados medidos.
+
+El reúso puede **reemplazar parte del agua potable o de fuentes convencionales en usos compatibles**, diversificar el suministro y reducir el volumen descargado en el punto de origen. Para estimar el beneficio real, compara la demanda mensual, los costos de tratamiento, bombeo y distribución, y el efecto que tendría modificar descargas que ya aprovechan usuarios aguas abajo.
+
+**Caso chileno.** El contrato anunciado por Sacyr en diciembre de 2026 para abastecer a faenas mineras de Antofagasta contempla bombeo y conducción. Ilustra la necesidad de planificar cómo entregar el agua y qué calidad requiere quien la recibe.
+
+## ¿En qué se diferencia el uso del agua del aprovechamiento del lodo?
+
+El **agua tratada** es la corriente líquida que puede destinarse a un uso compatible. El **lodo** concentra sólidos y biomasa. Su estabilización, higiene y eventual deshidratación permiten manejarlo y evaluar su destino conforme al **D.S. N.º 4**. Para aplicarlo al suelo, exige verificar la clase del lodo y las condiciones del predio, incluidas las restricciones sanitarias, los metales y la carga admisible. También debe existir un proyecto de manejo aprobado y el plan de aplicación que corresponda.
+
+Una planta equipada puede tratar el lodo mediante digestión anaeróbica y aprovechar el **biogás** para calor o energía. El lodo resultante sigue sujeto a los requisitos de su destino. Si no reúne las condiciones de aprovechamiento, se debe prever su disposición autorizada.
+
+## ¿Cuánta agua tratada y cuánto lodo se aprovechan en Chile?
+
+En el **Informe de Gestión del Sector Sanitario 2025**, la SISS presenta dos indicadores para el sector sanitario urbano, con bases diferentes.
+
+- **Agua tratada.** Se trataron **1.254 millones de m³**. El reúso directo alcanzó **74 millones de m³**, alrededor del **6 %** del total. El riego agrícola concentró el **73,4 %** del volumen reutilizado informado.
+- **Lodo deshidratado.** Las plantas informaron **791.601 m³** generados. Cerca del **67 %** se destinó a predios agrícolas y forestales. El informe expresa este indicador en volumen de lodo deshidratado.
+
+El primer porcentaje se calcula sobre el volumen de agua tratada del sector urbano. El segundo usa el volumen de lodo generado informado por las empresas. Las cifras del sector urbano sirven como referencia para proyectos particulares, que se evalúan con sus propios caudales y condiciones.
+
+## ¿Qué sistemas particulares se pueden evaluar en zonas rurales o urbanas sin alcantarillado?
+
+**Vivienda, escuela rural o pequeño recinto con redes separables.** Si es viable separar las aguas de duchas, lavamanos o lavandería de las aguas negras, se puede estudiar un sistema particular de aguas grises. Un esquema posible combina tamizado o filtración, tratamiento biológico o biofiltración según el afluente y desinfección según el uso. Para riego compatible o descarga de inodoros, verifica la calidad exigida por la Ley N.º 21.075 y el D.S. N.º 40 de Salud, el trazado de la red independiente y el manejo de excedentes. Sin alcantarillado público, se debe mantener operativa la evacuación a un sistema particular autorizado. La ley prohíbe destinar aguas grises al consumo humano.
+
+**Condominio, conjunto de viviendas o establecimiento con aguas servidas mezcladas.** Se puede evaluar una planta compacta de aireación extendida, SBR, MBBR o MBR según el caudal, el espacio y la capacidad de operación. Con más terreno, puede estudiarse un tratamiento primario seguido por biofiltro de arena o humedal construido de flujo subsuperficial. La fosa séptica es una etapa primaria y una alternativa de saneamiento cuando forma parte de un sistema de disposición aprobado. Para reúso se deben diseñar las etapas complementarias, demostrar la calidad y tramitar la solución específica ante la autoridad que corresponda. Revisa la factibilidad de alcantarillado, las condiciones del terreno y la aprobación del proyecto y su funcionamiento ante la SEREMI de Salud cuando corresponda.
+
+**Ejemplo ilustrativo.** Un recinto genera 10 m³ diarios de efluente tratado y tiene una demanda de reúso de 4 m³ al día. El diseño necesita resolver el destino de los 6 m³ restantes. En días de lluvia o durante una falla del tratamiento, puede ser necesario derivar todo el caudal a la alternativa autorizada. Este balance se revisa antes de definir el estanque y las bombas.
+
+En **ADDSYS** podemos evaluar proyectos rurales y urbanos sin red pública, caracterizar las aguas, comparar tecnologías y costos de operación, y revisar con el propietario qué usos resultan viables. La evaluación puede incluir el manejo de lodos, el destino de respaldo, la instrumentación y el monitoreo que necesita el sistema para funcionar en el tiempo.`,
+},
+
 ];
 
 export const publicacionesRecientes = [...publicaciones].sort(
