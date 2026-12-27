@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { getImageProps } from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 
 // Cambiar la pareja semanal aquí, junto con sus rótulos y textos alternativos.
 const homeWaterProjects = [
@@ -112,7 +112,7 @@ export default function HomeWaterProjects() {
         id="obra-foto-portada"
         data-category={selectedProject.id}
         aria-busy={pendingProject !== null}
-        className="home-water-project-card relative isolate mt-2 aspect-video max-sm:max-h-[24svh] overflow-hidden sm:aspect-[16/10] rounded-2xl bg-slate-100 shadow-lg shadow-sky-950/15 ring-2 ring-sky-800 ring-offset-2 data-[category=servidas]:ring-[#765236] sm:mt-4 md:aspect-[4/3]"
+        className="home-water-project-card relative isolate mx-auto mt-4 aspect-[16/10] w-full overflow-hidden max-sm:max-h-[26svh] rounded-2xl bg-slate-100 shadow-lg shadow-sky-950/15 ring-2 ring-sky-800 ring-offset-2 data-[category=servidas]:ring-[#765236] sm:mt-4 md:aspect-[4/3]"
       >
         <div
           key={selectedProject.id}
@@ -122,8 +122,8 @@ export default function HomeWaterProjects() {
             {...imageOptions(selectedProject)}
             loading="eager"
             fetchPriority={hasSwitched ? undefined : "high"}
-            className="home-water-project-photo object-cover"
-            style={{ objectPosition: selectedProject.position }}
+            className="home-water-project-photo object-cover object-center sm:object-[var(--hero-photo-position)]"
+            style={{ "--hero-photo-position": selectedProject.position } as CSSProperties}
           />
         </div>
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-transparent px-3 pb-3 pt-8 text-sm font-semibold text-white sm:px-4 sm:pb-4">
