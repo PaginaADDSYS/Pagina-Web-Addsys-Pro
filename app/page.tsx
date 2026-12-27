@@ -280,7 +280,7 @@ export default function AddsysWeb() {
         ref={heroSection}
         className="scroll-mt-35 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] bg-white"
       >
-        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-5 px-5 py-6 max-[359px]:gap-4 max-[359px]:px-4 max-[359px]:pt-5 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-3 px-5 py-4 max-[359px]:px-4 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
             <h1 className="text-[clamp(1.375rem,6.3vw,1.625rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[clamp(2rem,5vw,3.5rem)] lg:text-[clamp(2.125rem,3.55vw,3rem)]">
               <span className="block sm:hidden">
@@ -294,20 +294,20 @@ export default function AddsysWeb() {
               </span>
             </h1>
 
-            <p className="mt-3 max-w-lg text-[0.9375rem] leading-6 text-slate-700 max-[359px]:leading-5 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
+            <p className="mt-2 max-w-lg text-[0.9375rem] leading-5 text-slate-700 sm:mt-4 sm:text-lg sm:leading-relaxed lg:mt-3 lg:max-w-xl lg:text-base lg:leading-7">
               <span className="sm:hidden">
-                Si tu instalación de agua potable o aguas servidas falla o queda corta, evaluamos qué se puede aprovechar y cómo mejorarla. Diseñamos, mantenemos y ejecutamos soluciones sanitarias.
+                Priorizamos el mejor funcionamiento de la infraestructura existente antes de evaluar crecimiento. Diseñamos, mantenemos y ejecutamos soluciones de agua potable y aguas servidas.
               </span>
               <span className="hidden sm:inline">
-                Si tu instalación de agua potable o aguas servidas presenta fallas o ya no tiene capacidad suficiente, evaluamos cómo está operando y qué se puede aprovechar. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Diseñamos, mantenemos y ejecutamos soluciones sanitarias.
+                Priorizamos el mejor funcionamiento de la infraestructura existente antes de evaluar crecimiento. Aplicamos ingeniería, mantenimiento y tecnología para mejorar su desempeño. Diseñamos, mantenemos y ejecutamos soluciones sanitarias.
               </span>
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3 lg:mt-5">
+            <div className="mt-3 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2 sm:mt-6 sm:gap-3 lg:mt-5">
               <a
                 href="#contacto"
                 onClick={selectDiagnostic}
-                className="inline-flex min-h-11 items-center rounded-xl bg-sky-700 px-3 py-2 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl text-center leading-tight sm:leading-normal bg-sky-700 px-2 py-2 text-[0.8125rem] font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
               >
                 Cuéntanos qué está fallando
               </a>
@@ -316,9 +316,9 @@ export default function AddsysWeb() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Hablar por WhatsApp"
-                className="inline-flex min-h-11 items-center rounded-xl border border-green-500 bg-green-500 px-3 py-2 text-sm font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl text-center leading-tight sm:leading-normal border border-green-500 bg-green-500 px-2 py-2 text-[0.8125rem] font-semibold text-green-950 transition hover:border-green-600 hover:bg-green-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 max-[359px]:px-2 max-[359px]:text-[0.8125rem] sm:min-h-12 sm:px-5 sm:py-3 sm:text-base lg:px-4"
               >
-                <span><span className="hidden sm:inline">Hablar por </span>WhatsApp</span>
+                Hablar por WhatsApp
               </a>
             </div>
 
@@ -326,7 +326,7 @@ export default function AddsysWeb() {
               <Link
                 href={`/insights/${ultimaPublicacion.id}`}
                 prefetch={false}
-                className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-sky-950 px-4 py-3 text-white shadow-sm transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 sm:mt-5"
+                className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl bg-sky-950 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3 text-white shadow-sm transition-colors hover:bg-sky-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 sm:mt-5"
               >
                 <div>
                   <span className="block text-xs font-semibold text-sky-200">
@@ -338,7 +338,7 @@ export default function AddsysWeb() {
                 </div>
                 <span
                   aria-hidden="true"
-                  className="grid size-9 place-items-center rounded-full bg-sky-800 text-lg"
+                  className="grid size-8 place-items-center sm:size-9 rounded-full bg-sky-800 text-lg"
                 >
                   ↗
                 </span>
@@ -348,18 +348,18 @@ export default function AddsysWeb() {
 
           <HomeWaterProjects />
 
-          <dl className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-4 text-slate-900 sm:gap-4 sm:px-5 md:col-start-1 md:row-start-2 lg:py-3">
+          <dl className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2.5 text-slate-900 sm:gap-4 sm:py-4 sm:px-5 md:col-start-1 md:row-start-2 lg:py-3">
             <div>
               <dt className="text-xs text-slate-600 sm:text-sm">Trayectoria</dt>
-              <dd className="mt-1 text-sm font-semibold sm:text-base">8 años</dd>
+              <dd className="mt-0.5 text-[0.8125rem] font-semibold sm:mt-1 sm:text-base">8 años</dd>
             </div>
             <div>
               <dt className="text-xs text-slate-600 sm:text-sm">Ubicación</dt>
-              <dd className="mt-1 text-sm font-semibold sm:text-base">Temuco, Chile</dd>
+              <dd className="mt-0.5 text-[0.8125rem] font-semibold sm:mt-1 sm:text-base">Temuco, Chile</dd>
             </div>
             <div>
               <dt className="text-xs text-slate-600 sm:text-sm">Cobertura</dt>
-              <dd className="mt-1 text-sm font-semibold sm:text-base">Todo el país</dd>
+              <dd className="mt-0.5 text-[0.8125rem] font-semibold sm:mt-1 sm:text-base">Todo el país</dd>
             </div>
           </dl>
         </div>

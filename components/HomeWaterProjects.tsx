@@ -81,7 +81,7 @@ export default function HomeWaterProjects() {
   return (
     <section
       aria-label="Obras de agua potable y aguas servidas"
-      className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center lg:self-start"
+      className="min-w-0 max-sm:[@media(max-height:720px)]:order-last md:col-start-2 md:row-span-2 md:row-start-1 md:self-center lg:self-start"
     >
       <div className="grid grid-cols-2 gap-3 max-[359px]:gap-2" role="group" aria-label="Elegir obra">
         {homeWaterProjects.map((project) => (
@@ -112,7 +112,7 @@ export default function HomeWaterProjects() {
         id="obra-foto-portada"
         data-category={selectedProject.id}
         aria-busy={pendingProject !== null}
-        className="home-water-project-card relative isolate mt-3 aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100 shadow-lg shadow-sky-950/15 ring-2 ring-sky-800 ring-offset-2 data-[category=servidas]:ring-[#765236] sm:mt-4 md:aspect-[4/3]"
+        className="home-water-project-card relative isolate mt-2 aspect-video max-sm:max-h-[24svh] overflow-hidden sm:aspect-[16/10] rounded-2xl bg-slate-100 shadow-lg shadow-sky-950/15 ring-2 ring-sky-800 ring-offset-2 data-[category=servidas]:ring-[#765236] sm:mt-4 md:aspect-[4/3]"
       >
         <div
           key={selectedProject.id}
