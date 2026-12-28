@@ -16,24 +16,33 @@ function PortadaTarjeta({
   imagenCompleta: boolean;
 }) {
   const miniatura = miniaturas[original];
+  const tamanos = "(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)";
 
   return (
-    <div className={imagenCompleta ? "relative aspect-[3/2] overflow-hidden" : "relative aspect-[16/9] overflow-hidden"}>
-      {/* Las variantes se sirven directamente como archivos estáticos. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={miniatura ? `${miniatura}-800.webp` : original}
-        srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
-        sizes={miniatura ? "(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)" : undefined}
-        alt={titulo}
-        loading="lazy"
-        decoding="async"
-        className={
-          imagenCompleta
-            ? "h-full w-full bg-slate-100 object-contain"
-            : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        }
-      />
+    <div className={imagenCompleta ? "relative aspect-[3/2] overflow-hidden lg:aspect-[16/9]" : "relative aspect-[16/9] overflow-hidden"}>
+      <picture>
+        {imagenCompleta && miniatura && (
+          <source
+            media="(min-width: 64rem)"
+            srcSet={`${miniatura}-pc-400.webp 400w, ${miniatura}-pc-800.webp 800w`}
+            sizes={tamanos}
+          />
+        )}
+        {/* Las variantes se sirven directamente como archivos estáticos. */}
+        <img
+          src={miniatura ? `${miniatura}-800.webp` : original}
+          srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
+          sizes={miniatura ? tamanos : undefined}
+          alt={titulo}
+          loading="lazy"
+          decoding="async"
+          className={
+            imagenCompleta
+              ? "h-full w-full bg-slate-100 object-contain"
+              : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          }
+        />
+      </picture>
     </div>
   );
 }
@@ -394,11 +403,11 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2 lg:auto-rows-fr lg:grid-cols-3">
             {otrasPublicaciones.map((publicacion) => (
               <article
                 key={publicacion.id}
-                className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:flex lg:flex-col"
               >
                 <Link href={`/insights/${publicacion.id}`}>
                   <PortadaTarjeta
@@ -408,7 +417,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                   />
                 </Link>
 
-                <div className="p-6">
+                <div className="p-6 lg:flex lg:flex-1 lg:flex-col lg:items-start">
                   <span className="inline-flex rounded-full bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-700">
                     {publicacion.categoria}
                   </span>
@@ -421,14 +430,14 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                     {publicacion.resumen}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap gap-4 text-xs text-slate-500">
+                  <div className="mt-5 flex flex-wrap gap-4 text-xs text-slate-500 lg:pb-5">
                     <span>📅 {publicacion.fecha}</span>
                     <span>⏱ {publicacion.tiempoLectura}</span>
                   </div>
 
                   <Link
                     href={`/insights/${publicacion.id}`}
-                    className="mt-5 inline-flex items-center font-semibold text-sky-700 transition-colors hover:text-sky-900"
+                    className="mt-5 inline-flex items-center font-semibold text-sky-700 transition-colors hover:text-sky-900 lg:mt-auto"
                   >
                     Leer publicación
                     <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
