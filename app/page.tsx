@@ -283,7 +283,7 @@ export default function AddsysWeb() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-3 px-5 py-4 max-[359px]:px-4 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
             <h1 className="text-[clamp(1.375rem,6.3vw,1.625rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[clamp(2rem,5vw,3.5rem)] lg:text-[clamp(2.125rem,3.55vw,3rem)]">
-              <span className="block sm:hidden">
+              <span className="block text-center sm:hidden">
                 <span className="block">Ingeniería sanitaria para</span>{" "}
                 <span className="block">mejorar tu infraestructura</span>
               </span>
