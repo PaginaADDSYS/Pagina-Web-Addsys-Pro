@@ -8,18 +8,20 @@ const homeWaterProjects = [
   {
     id: "potable",
     label: "Agua potable",
-    caption: "Sistema particular de agua potable",
-    src: "/Images/Hero/potable-2026-12-14.jpg",
-    alt: "Estanques, tuberías azules y tablero eléctrico de un sistema particular de agua potable",
-    position: "50% 47%",
+    caption: "Medidor y remarcador",
+    src: "/Images/Hero/potable-2026-12-28.webp",
+    alt: "Medidor azul y remarcador de agua potable con sus conexiones",
+    position: "50% 46%",
+    mobilePosition: "50% 46%",
   },
   {
     id: "servidas",
     label: "Aguas servidas",
-    caption: "Obra de alcantarillado en Tromen",
-    src: "/Images/Hero/servidas-2026-12-14.jpg",
-    alt: "Acceso verde y grava en una excavación del sistema de alcantarillado de Tromen",
-    position: "50% 39%",
+    caption: "Obra de alcantarillado en Chomio",
+    src: "/Images/Hero/servidas-2026-12-28.webp",
+    alt: "Cámara y tuberías de alcantarillado instaladas en una zanja de Chomio",
+    position: "50% 42%",
+    mobilePosition: "50% 23%",
   },
 ] as const;
 
@@ -122,10 +124,11 @@ export default function HomeWaterProjects() {
             {...imageOptions(selectedProject)}
             loading="eager"
             fetchPriority={hasSwitched ? undefined : "high"}
-            className={`home-water-project-photo object-cover sm:object-[var(--hero-photo-position)] ${
-              selectedProject.id === "servidas" ? "max-sm:object-[50%_30%]" : "max-sm:object-center"
-            }`}
-            style={{ "--hero-photo-position": selectedProject.position } as CSSProperties}
+            className="home-water-project-photo object-cover object-[var(--hero-photo-mobile-position)] sm:object-[var(--hero-photo-position)]"
+            style={{
+              "--hero-photo-position": selectedProject.position,
+              "--hero-photo-mobile-position": selectedProject.mobilePosition,
+            } as CSSProperties}
           />
         </div>
         <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/65 to-transparent px-3 pb-3 pt-8 text-sm font-semibold text-white sm:px-4 sm:pb-4">
