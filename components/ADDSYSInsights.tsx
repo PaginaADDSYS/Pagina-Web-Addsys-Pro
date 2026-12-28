@@ -19,8 +19,8 @@ function PortadaTarjeta({
 
   return (
     <div className={imagenCompleta ? "relative aspect-[3/2] overflow-hidden" : "relative aspect-[16/9] overflow-hidden"}>
-      // Las variantes se sirven directamente como archivos estáticos.
-      // eslint-disable-next-line @next/next/no-img-element
+      {/* Las variantes se sirven directamente como archivos estáticos. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={miniatura ? `${miniatura}-800.webp` : original}
         srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
