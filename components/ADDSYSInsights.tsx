@@ -6,21 +6,35 @@ import miniaturasInsights from "@/data/miniaturas-insights.json";
 
 const miniaturas: Partial<Record<string, string>> = miniaturasInsights;
 
-function PortadaTarjeta({ original, titulo }: { original: string; titulo: string }) {
+function PortadaTarjeta({
+  original,
+  titulo,
+  imagenCompleta,
+}: {
+  original: string;
+  titulo: string;
+  imagenCompleta: boolean;
+}) {
   const miniatura = miniaturas[original];
 
   return (
-    // Las variantes se sirven directamente como archivos estáticos.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={miniatura ? `${miniatura}-800.webp` : original}
-      srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
-      sizes={miniatura ? "(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)" : undefined}
-      alt={titulo}
-      loading="lazy"
-      decoding="async"
-      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-    />
+    <div className={imagenCompleta ? "relative aspect-[3/2] overflow-hidden" : "relative aspect-[16/9] overflow-hidden"}>
+      // Las variantes se sirven directamente como archivos estáticos.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={miniatura ? `${miniatura}-800.webp` : original}
+        srcSet={miniatura ? `${miniatura}-400.webp 400w, ${miniatura}-800.webp 800w` : undefined}
+        sizes={miniatura ? "(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 7rem) / 3), (min-width: 768px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)" : undefined}
+        alt={titulo}
+        loading="lazy"
+        decoding="async"
+        className={
+          imagenCompleta
+            ? "h-full w-full bg-slate-100 object-contain"
+            : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        }
+      />
+    </div>
   );
 }
 
@@ -387,9 +401,11 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                 className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <Link href={`/insights/${publicacion.id}`}>
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <PortadaTarjeta original={publicacion.imagen} titulo={publicacion.titulo} />
-                  </div>
+                  <PortadaTarjeta
+                    original={publicacion.imagen}
+                    titulo={publicacion.titulo}
+                    imagenCompleta={publicacion.id === 2 || publicacion.id === 8}
+                  />
                 </Link>
 
                 <div className="p-6">
