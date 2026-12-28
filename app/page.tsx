@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
 import ADDSYSInsights from "@/components/ADDSYSInsights";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import ContactForm from "@/components/ContactForm";
 
 import FenixHeroWaves from "@/components/FenixHeroWaves";
@@ -19,9 +20,11 @@ export default function AddsysWeb() {
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
   const contactSection = useRef<HTMLElement>(null);
+  const projectsSection = useRef<HTMLElement>(null);
   const insightsSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
   const [contactInView, setContactInView] = useState(false);
+  const [projectsInView, setProjectsInView] = useState(false);
   const [insightsInView, setInsightsInView] = useState(false);
   const [selectedService, setSelectedService] = useState("");
 
@@ -32,6 +35,7 @@ export default function AddsysWeb() {
   useEffect(() => {
     const hero = heroSection.current;
     const contact = contactSection.current;
+    const projects = projectsSection.current;
     const insights = insightsSection.current;
     if (!hero || !contact) return;
 
@@ -39,11 +43,13 @@ export default function AddsysWeb() {
       for (const entry of entries) {
         if (entry.target === hero) setHeroInView(entry.isIntersecting);
         if (entry.target === contact) setContactInView(entry.isIntersecting);
+        if (entry.target === projects) setProjectsInView(entry.isIntersecting);
         if (entry.target === insights) setInsightsInView(entry.isIntersecting);
       }
     });
     observer.observe(hero);
     observer.observe(contact);
+    if (projects) observer.observe(projects);
     if (insights) observer.observe(insights);
     return () => observer.disconnect();
   }, []);
@@ -466,78 +472,24 @@ export default function AddsysWeb() {
         </div>
       </section>
 
-      {/* GALERIA */}
       <section
+        ref={projectsSection}
         id="proyectos"
-        className="scroll-mt-0 bg-gradient-to-b from-white to-gray-100 py-24"
+        aria-labelledby="proyectos-titulo"
+        className="scroll-mt-20 bg-gradient-to-b from-white to-slate-50 pb-16 pt-3 md:pt-4"
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold leading-tight">
-            Proyectos ejecutados en terreno
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 id="proyectos-titulo" className="mb-3 text-2xl font-bold leading-tight text-slate-900 md:mb-4 md:text-3xl lg:text-4xl">
+            Proyectos destacados
           </h2>
-
-          <p className="mt-2 text-sky-700 font-medium">
-            Experiencia real en obras sanitarias
-          </p>
-
-          <p className="mt-4 text-gray-600 max-w-2xl">
-            Una propuesta visual que transmite experiencia, terreno y ejecución
-            técnica, reforzando la confianza comercial de ADDSYS.
-          </p>
-
-          {/* GRID ORIGINAL */}
-          <div className="max-w-5xl mx-auto mt-10">
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                {
-                  img: "/Images/F_OB/Grid1.jpg",
-                  titulo: "Planta elevadora de agua servida",
-                  tipo: "Proyecto domiciliario",
-                },
-                {
-                  img: "/Images/F_OB/Grid2.jpg",
-                  titulo: "Planta elevadora de agua potable",
-                  tipo: "Proyecto domiciliario",
-                },
-                {
-                  img: "/Images/F_OB/Grid3.png",
-                  titulo: "Instalación sanitaria",
-                  tipo: "Obra de infraestructura pública, Agua Potable",
-                },
-                {
-                  img: "/Images/F_OB/Grid4.png",
-                  titulo: "Instalación sanitaria",
-                  tipo: "Obra de infraestructura pública, Agua Servida",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="relative overflow-hidden rounded-[20px] border border-slate-200 shadow-[0_8px_32px_rgba(0,0,0,0.06)] group"
-                >
-                  <img
-                    src={item.img}
-                    loading="lazy"
-                    alt={item.titulo}
-                    className="w-full h-[420px] object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-                  <div className="absolute bottom-0 p-5 text-white">
-                    <div className="text-lg font-semibold leading-tight">
-                      {item.titulo}
-                    </div>
-                    <div className="text-sm text-gray-200">{item.tipo}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <FeaturedProjects onConsult={setSelectedService} />
 
           {/* CINTA DE PROYECTOS */}
-          <div className="w-full mt-16 px-6 md:px-10">
+          <div className="w-full mt-10 md:mt-14">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h3 className="text-xl font-semibold">Proyectos recientes</h3>
+              <h3 className="text-xl font-semibold">Más obras en terreno</h3>
 
-              <div className="hidden md:flex items-center gap-2">
+              <div className="hidden md:mr-32 md:flex items-center gap-2 2xl:mr-0">
                 <button
                   type="button"
                   onClick={() => scrollCarousel("left")}
@@ -570,6 +522,16 @@ export default function AddsysWeb() {
                 className="flex gap-4 overflow-x-auto py-4 snap-x snap-mandatory scroll-smooth px-6 md:px-10"
               >
                 {[
+                  {
+                    img: "/Images/F_OB/Grid1.jpg",
+                    titulo: "Planta elevadora de aguas servidas",
+                    ubicacion: "Proyecto domiciliario",
+                  },
+                  {
+                    img: "/Images/F_OB/Grid3.png",
+                    titulo: "Red de agua potable",
+                    ubicacion: "Obra de infraestructura pública",
+                  },
                   {
                     img: "/Images/100.jpeg",
                     titulo: "Planta elevadora de agua potable(PEAP)",
@@ -931,7 +893,7 @@ export default function AddsysWeb() {
         href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView || insightsInView ? "max-md:invisible" : ""}`}
+        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView || projectsInView || insightsInView ? "max-md:invisible" : ""}`}
       >
         WhatsApp
       </a>
