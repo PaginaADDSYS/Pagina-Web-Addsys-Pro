@@ -122,7 +122,9 @@ export default function HomeWaterProjects() {
             {...imageOptions(selectedProject)}
             loading="eager"
             fetchPriority={hasSwitched ? undefined : "high"}
-            className="home-water-project-photo object-cover object-center sm:object-[var(--hero-photo-position)]"
+            className={`home-water-project-photo object-cover sm:object-[var(--hero-photo-position)] ${
+              selectedProject.id === "servidas" ? "max-sm:object-[50%_30%]" : "max-sm:object-center"
+            }`}
             style={{ "--hero-photo-position": selectedProject.position } as CSSProperties}
           />
         </div>
