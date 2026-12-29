@@ -61,9 +61,11 @@ export default function FeaturedProjects({
             <a
               href="#contacto"
               onClick={() => onConsult(project.service)}
-              className="mt-0.5 inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-semibold text-sky-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 md:mt-2 lg:text-base"
+              className="group/consulta mt-0.5 inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-semibold text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-4 md:mt-2 lg:text-base"
             >
-              {project.link}
+              <span className="underline-offset-4 group-hover/consulta:underline group-active/consulta:underline group-focus-visible/consulta:underline">
+                {project.link}
+              </span>
               <span aria-hidden="true" className="text-xl">→</span>
             </a>
           </div>
