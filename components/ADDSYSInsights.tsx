@@ -3,7 +3,7 @@ import motion from "@/components/WaterScene.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
-import { publicaciones, publicacionesRecientes, ultimaPublicacion } from "@/data/actualidad";
+import type { Publicacion } from "@/types/actualidad";
 import miniaturasInsights from "@/data/miniaturas-insights.json";
 
 const miniaturas: Partial<Record<string, string>> = miniaturasInsights;
@@ -49,9 +49,17 @@ function PortadaTarjeta({
   );
 }
 
-export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLElement> }) {
-  const destacada = publicaciones.find((p) => p.destacada);
-  const otrasPublicaciones = publicacionesRecientes.filter((p) => p.id !== destacada?.id);
+export type TarjetaInsight = Pick<Publicacion,
+  "id" | "titulo" | "categoria" | "imagen" | "resumen" | "fecha" | "tiempoLectura" | "destacada"
+>;
+
+export default function ADDSYSInsights({ sectionRef, tarjetas }: {
+  sectionRef: Ref<HTMLElement>;
+  tarjetas: TarjetaInsight[];
+}) {
+  const [ultimaPublicacion] = tarjetas;
+  const destacada = tarjetas.find((p) => p.destacada);
+  const otrasPublicaciones = tarjetas.filter((p) => p.id !== destacada?.id);
 
   if (!destacada || !ultimaPublicacion) return null;
 
@@ -175,7 +183,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
               </div>
 
               <Link
-                href={`/insights/${destacada.id}`}
+                href={`/insights/${destacada.id}`} prefetch={false}
                 className="mt-3 inline-flex min-h-11 w-fit items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-sky-700 hover:shadow-xl md:mt-7 md:rounded-2xl md:px-8 md:py-4 md:text-base md:hover:scale-105 lg:mt-4 lg:py-3"
               >
                 Leer artículo →
@@ -207,7 +215,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                 key={publicacion.id}
                 className="group overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl lg:flex lg:flex-col"
               >
-                <Link href={`/insights/${publicacion.id}`}>
+                <Link href={`/insights/${publicacion.id}`} prefetch={false}>
                   <PortadaTarjeta
                     original={publicacion.imagen}
                     titulo={publicacion.titulo}
@@ -234,7 +242,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
                   </div>
 
                   <Link
-                    href={`/insights/${publicacion.id}`}
+                    href={`/insights/${publicacion.id}`} prefetch={false}
                     className="mt-5 inline-flex items-center font-semibold text-sky-700 transition-colors hover:text-sky-900 lg:mt-auto"
                   >
                     Leer publicación
