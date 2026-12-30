@@ -1,4 +1,4 @@
-/* Una sola capa fija acompaña al lector en las secciones largas. */
+/* La misma ola permanece bajo todas las secciones, incluida la red de Insights. */
 .background, .reading {
   position: fixed;
   inset: min(5rem, 10svh) 0 0;
@@ -9,23 +9,30 @@
   overflow: hidden;
 }
 
+.waves, .nodes {
+  position: absolute;
+  pointer-events: none;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 .waves {
-  inset: auto -9% 2%;
+  left: -9%;
+  bottom: 2%;
+  width: 118%;
   height: 79%;
   mask-image: linear-gradient(transparent, #000 48%, #000 95%, transparent),
     radial-gradient(ellipse 630px 220px at 24% 25%, rgb(0 0 0 / .2) 40%, black 95%);
   mask-composite: intersect;
-  position: absolute;
-  pointer-events: none;
-  background: url("/olas/escritorio.webp") center / 100% 100% no-repeat;
+  background-image: url("/olas/insights.webp");
+  background-size: 100% 100%;
 }
 
-.waves video {
+.waves video, .nodes video {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: fill;
 }
-
 .reading {
   mask-composite: intersect;
   mask-image: var(--fade), linear-gradient(to right,
@@ -35,46 +42,42 @@
     rgb(0 0 0 / 88%) min(99%, 50% + 34rem), black);
 }
 
-.insights {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-  overflow: hidden;
+/* Blanco neutro en el MP4 para superponer los nodos sin ocultar las olas. */
+.nodes {
+  top: -2%;
+  right: -15%;
+  width: 70%;
+  height: 610px;
   mix-blend-mode: multiply;
+  opacity: .53;
+  background-size: contain;
 }
-
-.nodeLight {
-  opacity: 0;
-  transform-origin: 0 0;
-}
-
+.nodes[data-seen="true"] { background-image: url("/olas/nodos.webp"); }
+.nodes video { object-fit: contain; }
 @media (min-width:768px) and (max-width:1240px) {
-  .insights svg { mask-image: linear-gradient(to right, transparent 6%, black 40%); }
+  .nodes { mask-image: linear-gradient(to right, transparent 6%, black 40%); }
+}
+@media (min-width:768px) and (max-width:1023px) {
+  .nodes { width: 72%; height: 500px; }
 }
 @media (max-width:767px) {
-  /* Reservar el espacio de la red tras los enlaces aunque cambie el largo del texto. */
   .insightsHero { --network-height: clamp(222px, 37svh, 370px); }
   .insightsCopy { padding-top: clamp(2rem, 5.5svh, 4rem); padding-bottom: var(--network-height); }
   .insightsCopy p { margin-top: 1.25rem; }
   .insightsCopy p + div { margin-top: 1.5rem; gap: .875rem; }
-  .insights svg {
+  .nodes {
     top: auto;
     bottom: 0;
+    right: -25%;
     height: var(--network-height);
     width: 150%;
-    opacity: .92;
+    opacity: .94;
   }
-  .connections { stroke-width: 2.5; }
-  .nodes { stroke-width: 3; }
-  .nodes circle { r: 6.8px; }
-  .nodes circle:nth-child(5n + 1) { r: 11px; }
-  .centers circle { r: 3.4px; }
-  .nodeLight { scale: 1.5; }
   .waves {
-    background-image: url("/olas/movil.webp");
+    left: -10%;
+    width: 120%;
     height: min(65%, 58svh);
-    inset: auto -10% 1%;
+    bottom: 1%;
     mask-image: linear-gradient(transparent 10%, #000 63%, #000 92%, transparent);
   }
 }
@@ -86,11 +89,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .waves { animation: sweep 16s ease-in-out infinite; }
-  .nodeLight { animation: glow 12s ease-in-out infinite; }
-  .insights:not([data-visible="true"]) .waves,
-  .insights:not([data-visible="true"]) .nodeLight {
-    animation-play-state: paused;
-  }
 }
 
 @keyframes sweep {
@@ -99,13 +97,8 @@
   54% { transform: translate(5%, 2%) scaleY(.98); }
   78% { transform: translate(0, -8%) scaleY(1.06); }
 }
-@keyframes glow {
-  0%, 14%, 100% { opacity: 0; transform: scale(.44); }
-  4% { opacity: .94; transform: scale(1); }
-  7% { opacity: .77; transform: scale(1.16); }
-  12% { opacity: .08; transform: scale(1.36); }
-}
 
 @media (prefers-reduced-motion: reduce), print {
-  .waves video { display: none; }
+  .waves video, .nodes video { display: none; }
+  .nodes { background-image: url("/olas/nodos.webp"); }
 }

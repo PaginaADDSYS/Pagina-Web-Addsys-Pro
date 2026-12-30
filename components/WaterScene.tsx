@@ -3,76 +3,59 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./WaterScene.module.css";
 
-// La imagen estática, incluida en CSS, sirve también para ahorro de energía
-// o para navegadores que impiden la reproducción automática.
-function WaveFilm() {
+function MotionFilm({ layer }: { layer: "insights" | "nodos" }) {
   const film = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const player = film.current;
-    if (!player) return;
-    const phone = matchMedia("(max-width: 767px)");
+    const container = player?.parentElement;
+    if (!player || !container) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
 
-    function sync() {
-      if (!player) return;
-      if (reduced.matches || !visible || document.hidden) {
+    const sync = () => {
+      if (document.hidden || !visible || reduced.matches) {
         player.pause();
         return;
       }
-      const src = phone.matches ? "/olas/movil.mp4" : "/olas/escritorio.mp4";
-      if (player.getAttribute("src") !== src) {
-        player.src = src;
+      // El archivo de la red se solicita solo al entrar en el campo visible.
+      if (!player.hasAttribute("src")) {
         player.muted = true;
+        player.src = "/olas/" + layer + ".mp4";
       }
       void player.play().catch(() => {
-        // La imagen de respaldo permanece visible sin reproducción automática.
+        // En modo de ahorro de energía se conserva el fondo estático.
       });
-    }
+    };
+    // El encabezado fijo tapa los primeros 80 px. El margen evita reproducir
+    // la red cuando solo su borde inferior queda detrás del menú.
+    const isNetwork = layer === "nodos";
+    const threshold = isNetwork ? 0.02 : 0;
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+      if (visible) container.dataset.seen = "true";
       sync();
-    });
-    observer.observe(player);
-    phone.addEventListener("change", sync);
+    }, { rootMargin: isNetwork ? "-80px 0px 0px" : "0px", threshold });
+    observer.observe(container);
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
-      player.pause();
       observer.disconnect();
-      phone.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
+      player.pause();
     };
-  }, []);
+  }, [layer]);
 
   return (
-    <div aria-hidden="true" className={styles.waves}>
-      <video ref={film} muted playsInline loop preload="none" disablePictureInPicture />
+    <div aria-hidden="true" className={layer === "nodos" ? styles.nodes : styles.waves}>
+      <video ref={film} data-layer={layer} muted playsInline loop preload="none" disablePictureInPicture />
     </div>
   );
 }
 
-export function InsightsMotion({ children }: { children: ReactNode }) {
-  const scene = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = scene.current;
-    if (!container) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      container.dataset.visible = String(entry.isIntersecting);
-    });
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={scene} className={styles.insights}>
-      <WaveFilm />
-      {children}
-    </div>
-  );
+export function InsightsMotion() {
+  return <MotionFilm layer="nodos" />;
 }
 
 type Props = {
@@ -86,7 +69,7 @@ export default function WaterScene({ children, reading, as: Root = "div", classN
   return (
     <Root className={"isolate bg-white " + className}>
       <div data-water-site="" aria-hidden="true" className={reading ? styles.reading : styles.background}>
-        <WaveFilm />
+        <MotionFilm layer="insights" />
       </div>
       {children}
     </Root>

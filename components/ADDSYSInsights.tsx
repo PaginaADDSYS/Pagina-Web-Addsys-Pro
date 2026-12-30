@@ -49,139 +49,6 @@ function PortadaTarjeta({
   );
 }
 
-function InsightsNetwork() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 900 520"
-      className="
-                  pointer-events-none
-                  absolute
-                  left-1/2
-                  bottom-2
-                  z-20
-                  h-[240px]
-                  w-[120%]
-                  -translate-x-1/2
-                  opacity-75
-
-                  md:bottom-auto
-                  md:left-auto
-                  md:right-[-15%]
-                  md:top-[-2%]
-                  md:h-[500px]
-                  md:w-[72%] 
-                  md:translate-x-0
-                  md:opacity-60
-
-                  lg:h-[610px]
-                  lg:w-[70%]
-"
-    >
-      {" "}
-      <g className={motion.connections} fill="none" stroke="#0ea5e9" strokeWidth="1.4" opacity="0.72">
-        {" "}
-        <path d="M40 170 L105 110 L195 125 L230 185 L140 220 Z" />{" "}
-        <path d="M105 110 L140 220" />{" "}
-        <path d="M340 80 L430 45 L515 55 L490 145 L380 155 Z" />{" "}
-        <path d="M430 45 L380 155" /> <path d="M515 55 L490 145" />{" "}
-        <path d="M545 155 L625 120 L700 160 L665 235 L585 220 Z" />{" "}
-        <path d="M780 95 L870 105 L900 190 L825 215 L760 170 Z" />{" "}
-        <path d="M330 265 L400 235 L465 255 L450 325 L350 330 Z" />{" "}
-        <path d="M400 235 L350 330" />{" "}
-        <path d="M535 345 L600 290 L675 315 L690 410 L605 445 Z" />{" "}
-        <path d="M600 290 L605 445" />{" "}
-        <path d="M720 330 L790 285 L850 325 L820 395 L750 420 Z" />{" "}
-        <path d="M195 125 L380 155" /> <path d="M490 145 L585 220" />{" "}
-        <path d="M625 120 L760 170" /> <path d="M465 255 L585 220" />{" "}
-        <path d="M450 325 L535 345" /> <path d="M690 410 L750 420" />{" "}
-      </g>{" "}
-      {/* Nodos */}{" "}
-      <g className={motion.nodes} fill="white" stroke="#0ea5e9" strokeWidth="2">
-        {" "}
-        {[
-          [40, 170],
-          [105, 110],
-          [195, 125],
-          [230, 185],
-          [140, 220],
-          [340, 80],
-          [430, 45],
-          [515, 55],
-          [490, 145],
-          [380, 155],
-          [545, 155],
-          [625, 120],
-          [700, 160],
-          [665, 235],
-          [585, 220],
-          [780, 95],
-          [870, 105],
-          [825, 215],
-          [760, 170],
-          [330, 265],
-          [400, 235],
-          [465, 255],
-          [450, 325],
-          [350, 330],
-          [535, 345],
-          [600, 290],
-          [675, 315],
-          [690, 410],
-          [605, 445],
-          [720, 330],
-          [790, 285],
-          [850, 325],
-          [820, 395],
-          [750, 420],
-        ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r={i % 5 === 0 ? 7 : 3.5} />
-        ))}{" "}
-      </g>{" "}
-      {/* Puntos centrales */}{" "}
-      <g className={motion.centers} fill="#0ea5e9">
-        {" "}
-        {[
-          [40, 170],
-          [195, 125],
-          [230, 185],
-          [430, 45],
-          [515, 55],
-          [490, 145],
-          [625, 120],
-          [700, 160],
-          [870, 105],
-          [465, 255],
-          [600, 290],
-          [675, 315],
-          [690, 410],
-          [790, 285],
-        ].map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r="2.5" />
-        ))}{" "}
-      </g>{" "}
-      <defs>
-        <radialGradient id="insights-luz">
-          <stop stopColor="#fff" />
-          <stop offset=".18" stopColor="#38bdf8" stopOpacity=".98" />
-          <stop offset=".42" stopColor="#0ea5e9" stopOpacity=".46" />
-          <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {/* Recorrido entre los puntos de la red, sin pulsos simultáneos. */}
-      {[[400,235], [195,125], [585,220], [430,45], [600,290], [350,330]].map(([x,y], i) => (
-        <g key={x} transform={"translate(" + x + " " + y + ")"}>
-          <g className={motion.nodeLight} style={{ animationDelay: (i * 2 - .45) + "s" }}>
-            <circle r="29" fill="url(#insights-luz)" />
-            <path fill="white" d="M0-14 2-2 13 0 2 2 0 14-2 2-13 0-2-2Z" />
-            <circle r="3.8" fill="#fff" />
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLElement> }) {
   const destacada = publicaciones.find((p) => p.destacada);
   const otrasPublicaciones = publicacionesRecientes.filter((p) => p.id !== destacada?.id);
@@ -195,7 +62,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
       className="relative scroll-mt-20 overflow-hidden bg-[radial-gradient(circle_at_18%_20%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_82%_15%,_rgba(56,189,248,0.08),_transparent_30%)] md:scroll-mt-16"
     >
       {/* HERO */}
-      <div className={motion.insightsHero + " relative isolate min-h-[calc(100dvh_-_5rem)] overflow-hidden bg-[linear-gradient(#fff_90%,transparent)] md:min-h-[680px]"}>
+      <div className={motion.insightsHero + " relative min-h-[calc(100dvh_-_5rem)] overflow-hidden md:min-h-[680px]"}>
         {/* Glow tecnológico */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_88%_12%,_rgba(56,189,248,0.08),_transparent_30%)]" />
 
@@ -203,9 +70,7 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         <div className="pointer-events-none absolute right-[12%] top-[18%] h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
 
         {/* Red IoT */}
-        <InsightsMotion>
-          <InsightsNetwork />
-        </InsightsMotion>
+        <InsightsMotion />
 
         {/* Contenido */}
         <div className={motion.insightsCopy + " relative z-30 mx-auto flex max-w-7xl items-start px-6 pb-20 pt-[clamp(2rem,7.5dvh,4rem)] max-[359px]:px-4 max-[359px]:pb-12 md:min-h-[680px] md:pb-64 md:pt-16 lg:pb-60 lg:pt-20"}>
