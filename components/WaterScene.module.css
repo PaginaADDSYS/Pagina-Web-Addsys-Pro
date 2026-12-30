@@ -1,0 +1,111 @@
+/* Una sola capa fija acompaña al lector en las secciones largas. */
+.background, .reading {
+  position: fixed;
+  inset: min(5rem, 10svh) 0 0;
+  --fade: linear-gradient(transparent 30%, black 49%);
+  mask-image: var(--fade);
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.waves {
+  inset: auto -9% 2%;
+  height: 79%;
+  mask-image: linear-gradient(transparent, #000 48%, #000 95%, transparent),
+    radial-gradient(ellipse 630px 220px at 24% 25%, rgb(0 0 0 / .2) 40%, black 95%);
+  mask-composite: intersect;
+  position: absolute;
+  pointer-events: none;
+  background: url("/olas/escritorio.webp") center / 100% 100% no-repeat;
+}
+
+.waves video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.reading {
+  mask-composite: intersect;
+  mask-image: var(--fade), linear-gradient(to right,
+    black, rgb(0 0 0 / 88%) max(1%, 50% - 34rem),
+    rgb(0 0 0 / 20%) max(8%, 50% - 24rem),
+    rgb(0 0 0 / 20%) min(92%, 50% + 24rem),
+    rgb(0 0 0 / 88%) min(99%, 50% + 34rem), black);
+}
+
+.insights {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+
+.nodeLight {
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+@media (min-width:768px) and (max-width:1240px) {
+  .insights svg { mask-image: linear-gradient(to right, transparent 6%, black 40%); }
+}
+@media (max-width:767px) {
+  /* Reservar el espacio de la red tras los enlaces aunque cambie el largo del texto. */
+  .insightsHero { --network-height: clamp(222px, 37svh, 370px); }
+  .insightsCopy { padding-top: clamp(2rem, 5.5svh, 4rem); padding-bottom: var(--network-height); }
+  .insightsCopy p { margin-top: 1.25rem; }
+  .insightsCopy p + div { margin-top: 1.5rem; gap: .875rem; }
+  .insights svg {
+    top: auto;
+    bottom: 0;
+    height: var(--network-height);
+    width: 150%;
+    opacity: .92;
+  }
+  .connections { stroke-width: 2.5; }
+  .nodes { stroke-width: 3; }
+  .nodes circle { r: 6.8px; }
+  .nodes circle:nth-child(5n + 1) { r: 11px; }
+  .centers circle { r: 3.4px; }
+  .nodeLight { scale: 1.5; }
+  .waves {
+    background-image: url("/olas/movil.webp");
+    height: min(65%, 58svh);
+    inset: auto -10% 1%;
+    mask-image: linear-gradient(transparent 10%, #000 63%, #000 92%, transparent);
+  }
+}
+@media (max-width:767px) and (max-height:740px) {
+  .insightsCopy { padding-top: 24px; }
+  .insightsCopy p { margin-top: 1rem; }
+  .insightsCopy p + div { margin-top: 1.25rem; gap: .75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waves { animation: sweep 16s ease-in-out infinite; }
+  .nodeLight { animation: glow 12s ease-in-out infinite; }
+  .insights:not([data-visible="true"]) .waves,
+  .insights:not([data-visible="true"]) .nodeLight {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes sweep {
+  0%, 100% { transform: translate(-4%, -2%) scaleY(1.04); }
+  26% { transform: translate(1.5%, -12%) scaleY(1.13); }
+  54% { transform: translate(5%, 2%) scaleY(.98); }
+  78% { transform: translate(0, -8%) scaleY(1.06); }
+}
+@keyframes glow {
+  0%, 14%, 100% { opacity: 0; transform: scale(.44); }
+  4% { opacity: .94; transform: scale(1); }
+  7% { opacity: .77; transform: scale(1.16); }
+  12% { opacity: .08; transform: scale(1.36); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .waves video { display: none; }
+}

@@ -7,7 +7,7 @@ import ADDSYSInsights from "@/components/ADDSYSInsights";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import ContactForm from "@/components/ContactForm";
 
-import FenixHeroWaves from "@/components/FenixHeroWaves";
+import WaterScene from "@/components/WaterScene";
 import HomeWaterProjects from "@/components/HomeWaterProjects";
 import SanitaryApproach, { coverageDescription, coverageTitle } from "@/components/SanitaryApproach";
 import ServiceCard from "@/components/ServiceCard";
@@ -135,9 +135,7 @@ export default function AddsysWeb() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
-      {/* HERO EXPERIMENTAL — retirado para integración FÉNIX */}
-
+    <WaterScene className="min-h-screen text-slate-800">
       {/* HEADER */}
       <header
         className="sticky top-0 z-50 border-b border-slate-200 bg-white"
@@ -284,7 +282,7 @@ export default function AddsysWeb() {
       <section
         id="inicio"
         ref={heroSection}
-        className="scroll-mt-35 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] bg-white"
+        className="scroll-mt-35 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)]"
       >
         <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-3 px-5 py-4 max-[359px]:px-4 sm:gap-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-x-12 md:gap-y-6 lg:gap-y-4 lg:py-9">
           <div className="max-w-2xl md:col-start-1 md:row-start-1 md:self-end lg:self-start">
@@ -369,8 +367,6 @@ export default function AddsysWeb() {
             </div>
           </dl>
         </div>
-
-        <FenixHeroWaves />
       </section>
 
       {/* SERVICIOS + POR QUE ELEGIRNOS */}
@@ -476,7 +472,7 @@ export default function AddsysWeb() {
         ref={projectsSection}
         id="proyectos"
         aria-labelledby="proyectos-titulo"
-        className="scroll-mt-20 bg-gradient-to-b from-white to-slate-50 pb-16 pt-3 md:pt-4"
+        className="scroll-mt-20 bg-gradient-to-b from-transparent to-slate-50/45 pb-16 pt-3 md:pt-4"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <h2 id="proyectos-titulo" className="mb-3 text-2xl font-bold leading-tight text-slate-900 md:mb-4 md:text-3xl lg:text-4xl">
@@ -722,7 +718,7 @@ export default function AddsysWeb() {
       {/* CLIENTES */}
       <section
         id="clientes"
-        className="scroll-mt-0 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] bg-white py-24"
+        className="scroll-mt-0 relative overflow-hidden bg-[radial-gradient(circle_at_15%_10%,_rgba(14,165,233,0.10),_transparent_30%),radial-gradient(circle_at_85%_85%,_rgba(56,189,248,0.08),_transparent_28%)] py-24"
       >
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-bold">Nuestros clientes</h2>
@@ -897,6 +893,6 @@ export default function AddsysWeb() {
       >
         WhatsApp
       </a>
-    </div>
+    </WaterScene>
   );
 }

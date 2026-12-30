@@ -1,3 +1,5 @@
+import { InsightsMotion } from "@/components/WaterScene";
+import motion from "@/components/WaterScene.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
@@ -50,18 +52,20 @@ function PortadaTarjeta({
 function InsightsNetwork() {
   return (
     <svg
+      aria-hidden="true"
       viewBox="0 0 900 520"
       className="
                   pointer-events-none
                   absolute
                   left-1/2
-                  top-[270px]
+                  bottom-2
                   z-20
-                  h-[390px]
-                  w-[145%]
+                  h-[240px]
+                  w-[120%]
                   -translate-x-1/2
                   opacity-75
 
+                  md:bottom-auto
                   md:left-auto
                   md:right-[-15%]
                   md:top-[-2%]
@@ -75,7 +79,7 @@ function InsightsNetwork() {
 "
     >
       {" "}
-      <g fill="none" stroke="#0ea5e9" strokeWidth="1.4" opacity="0.72">
+      <g className={motion.connections} fill="none" stroke="#0ea5e9" strokeWidth="1.4" opacity="0.72">
         {" "}
         <path d="M40 170 L105 110 L195 125 L230 185 L140 220 Z" />{" "}
         <path d="M105 110 L140 220" />{" "}
@@ -93,7 +97,7 @@ function InsightsNetwork() {
         <path d="M450 325 L535 345" /> <path d="M690 410 L750 420" />{" "}
       </g>{" "}
       {/* Nodos */}{" "}
-      <g fill="white" stroke="#0ea5e9" strokeWidth="2">
+      <g className={motion.nodes} fill="white" stroke="#0ea5e9" strokeWidth="2">
         {" "}
         {[
           [40, 170],
@@ -135,7 +139,7 @@ function InsightsNetwork() {
         ))}{" "}
       </g>{" "}
       {/* Puntos centrales */}{" "}
-      <g fill="#0ea5e9">
+      <g className={motion.centers} fill="#0ea5e9">
         {" "}
         {[
           [40, 170],
@@ -156,95 +160,25 @@ function InsightsNetwork() {
           <circle key={i} cx={cx} cy={cy} r="2.5" />
         ))}{" "}
       </g>{" "}
+      <defs>
+        <radialGradient id="insights-luz">
+          <stop stopColor="#fff" />
+          <stop offset=".18" stopColor="#38bdf8" stopOpacity=".98" />
+          <stop offset=".42" stopColor="#0ea5e9" stopOpacity=".46" />
+          <stop offset="1" stopColor="#38bdf8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {/* Recorrido entre los puntos de la red, sin pulsos simultáneos. */}
+      {[[400,235], [195,125], [585,220], [430,45], [600,290], [350,330]].map(([x,y], i) => (
+        <g key={x} transform={"translate(" + x + " " + y + ")"}>
+          <g className={motion.nodeLight} style={{ animationDelay: (i * 2 - .45) + "s" }}>
+            <circle r="29" fill="url(#insights-luz)" />
+            <path fill="white" d="M0-14 2-2 13 0 2 2 0 14-2 2-13 0-2-2Z" />
+            <circle r="3.8" fill="#fff" />
+          </g>
+        </g>
+      ))}
     </svg>
-  );
-}
-
-function InsightsWaves() {
-  return (
-    <div
-      className="pointer-events-none absolute inset-x-0 bottom-[80px] z-10 h-[min(360px,45dvh)] overflow-hidden md:h-[360px]"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 -60 1440 440"
-        preserveAspectRatio="none"
-        className="absolute bottom-0 h-full w-full"
-      >
-        {/* Glow amplio — Wave 1 */}
-        <path
-          d="M0 150 C180 280 360 285 540 220 C760 140 880 105 1080 125 C1220 140 1330 155 1440 145"
-          fill="none"
-          stroke="#7dd3fc"
-          strokeWidth="24"
-          opacity="0.16"
-          filter="blur(14px)"
-        />
-
-        {/* Wave 1 */}
-        <path
-          d="M0 150 C180 280 360 285 540 220 C760 140 880 105 1080 125 C1220 140 1330 155 1440 145 L1440 230 C1280 215 1160 200 1030 195 C850 190 750 235 570 285 C360 345 160 330 0 220 Z"
-          fill="#F3FAFE"
-          opacity="0.97"
-        />
-
-        <path
-          d="M0 150 C180 280 360 285 540 220 C760 140 880 105 1080 125 C1220 140 1330 155 1440 145"
-          fill="none"
-          stroke="#bae6fd"
-          strokeWidth="7"
-        />
-
-        {/* Glow — Wave 2 */}
-        <path
-          d="M0 225 C190 325 380 340 600 300 C800 265 930 200 1120 210 C1260 220 1350 245 1440 230"
-          fill="none"
-          stroke="#bae6fd"
-          strokeWidth="20"
-          opacity="0.11"
-          filter="blur(12px)"
-        />
-
-        {/* Wave 2 */}
-        <path
-          d="M0 225 C190 325 380 340 600 300 C800 265 930 200 1120 210 C1260 220 1350 245 1440 230 L1440 300 C1280 285 1160 270 1030 285 C850 305 750 355 560 365 C350 380 150 350 0 285 Z"
-          fill="#F5FBFF"
-          opacity="0.98"
-        />
-
-        <path
-          d="M0 225 C190 325 380 340 600 300 C800 265 930 200 1120 210 C1260 220 1350 245 1440 230"
-          fill="none"
-          stroke="#e0f2fe"
-          strokeWidth="5"
-        />
-
-        {/* Glow — Wave 3 */}
-        <path
-          d="M0 300 C220 365 390 380 590 350 C820 315 950 275 1140 290 C1280 300 1370 325 1440 315"
-          fill="none"
-          stroke="#dbeafe"
-          strokeWidth="17"
-          opacity="0.07"
-          filter="blur(11px)"
-        />
-
-        {/* Wave 3 */}
-        <path
-          d="M0 300 C220 365 390 380 590 350 C820 315 950 275 1140 290 C1280 300 1370 325 1440 315 L1440 360 L0 360 Z"
-          fill="#F8FCFF"
-          opacity="0.96"
-        />
-
-        <path
-          d="M0 300 C220 365 390 380 590 350 C820 315 950 275 1140 290 C1280 300 1370 325 1440 315"
-          fill="none"
-          stroke="#dbeafe"
-          strokeWidth="4"
-          opacity="0.95"
-        />
-      </svg>
-    </div>
   );
 }
 
@@ -258,10 +192,10 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
     <section
       id="insights"
       ref={sectionRef}
-      className="relative scroll-mt-20 overflow-hidden bg-[radial-gradient(circle_at_18%_20%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_82%_15%,_rgba(56,189,248,0.08),_transparent_30%)] bg-white md:scroll-mt-16"
+      className="relative scroll-mt-20 overflow-hidden bg-[radial-gradient(circle_at_18%_20%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_82%_15%,_rgba(56,189,248,0.08),_transparent_30%)] md:scroll-mt-16"
     >
       {/* HERO */}
-      <div className="relative min-h-[calc(100dvh_-_5rem)] overflow-hidden md:min-h-[680px]">
+      <div className={motion.insightsHero + " relative isolate min-h-[calc(100dvh_-_5rem)] overflow-hidden bg-[linear-gradient(#fff_90%,transparent)] md:min-h-[680px]"}>
         {/* Glow tecnológico */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,_rgba(14,165,233,0.10),_transparent_32%),radial-gradient(circle_at_88%_12%,_rgba(56,189,248,0.08),_transparent_30%)]" />
 
@@ -269,10 +203,12 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
         <div className="pointer-events-none absolute right-[12%] top-[18%] h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
 
         {/* Red IoT */}
-        <InsightsNetwork />
+        <InsightsMotion>
+          <InsightsNetwork />
+        </InsightsMotion>
 
         {/* Contenido */}
-        <div className="relative z-30 mx-auto flex max-w-7xl items-start px-6 pb-20 pt-[clamp(2rem,7.5dvh,4rem)] max-[359px]:px-4 max-[359px]:pb-12 md:min-h-[680px] md:pb-64 md:pt-16 lg:pb-60 lg:pt-20">
+        <div className={motion.insightsCopy + " relative z-30 mx-auto flex max-w-7xl items-start px-6 pb-20 pt-[clamp(2rem,7.5dvh,4rem)] max-[359px]:px-4 max-[359px]:pb-12 md:min-h-[680px] md:pb-64 md:pt-16 lg:pb-60 lg:pt-20"}>
           {" "}
           <div className="max-w-[570px]">
             {" "}
@@ -314,9 +250,6 @@ export default function ADDSYSInsights({ sectionRef }: { sectionRef: Ref<HTMLEle
             </div>{" "}
           </div>{" "}
         </div>
-
-        {/* Waves */}
-        <InsightsWaves />
       </div>
 
       {/* PUBLICACIÓN DESTACADA */}

@@ -1,5 +1,6 @@
 "use client";
 
+import WaterScene from "@/components/WaterScene";
 import { useEffect, useState } from "react";
 
 export default function Gracias() {
@@ -15,7 +16,7 @@ export default function Gracias() {
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-white to-cyan-50 px-6">
+    <WaterScene className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-transparent to-cyan-50/40 px-6">
       
       {/* Card */}
       <div
@@ -82,6 +83,6 @@ export default function Gracias() {
           animation: scaleIn 0.5s ease-out forwards;
         }
       `}</style>
-    </div>
+    </WaterScene>
   );
 }

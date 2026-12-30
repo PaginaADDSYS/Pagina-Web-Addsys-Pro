@@ -1,3 +1,4 @@
+import WaterScene from "@/components/WaterScene";
 import type { Metadata } from "next";
 import { publicaciones } from "@/data/actualidad";
 import Link from "next/link";
@@ -147,7 +148,7 @@ export default async function InsightPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <WaterScene as="main" reading className="min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -155,7 +156,7 @@ export default async function InsightPage({ params }: PageProps) {
         }}
       />
       {/* HEADER + IMAGEN */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-white">
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white/60 to-transparent">
         {/* Glows */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-40 -top-40 h-[450px] w-[450px] rounded-full bg-sky-200/20 blur-3xl" />
@@ -167,12 +168,12 @@ export default async function InsightPage({ params }: PageProps) {
             {/* CONTENIDO */}
             <div>
               {/* Volver */}
-              <Link
+              <a
                 href="/#insights"
                 className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 transition hover:text-sky-900"
               >
                 ← Volver a ADDSYS Insights
-              </Link>
+              </a>
 
               {/* Categoría */}
               <div className="mt-7">
@@ -1413,12 +1414,12 @@ export default async function InsightPage({ params }: PageProps) {
 
         {/* CIERRE */}
         <div className="mt-16 border-t border-slate-200 pt-10">
-          <Link
+          <a
             href="/#insights"
             className="inline-flex items-center rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-sky-700"
           >
             ← Volver a ADDSYS Insights
-          </Link>
+          </a>
         </div>
       </article>
 
@@ -1444,6 +1445,6 @@ export default async function InsightPage({ params }: PageProps) {
           </Link>
         </div>
       </section>
-    </main>
+    </WaterScene>
   );
 }
