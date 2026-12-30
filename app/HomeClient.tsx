@@ -60,6 +60,62 @@ export default function AddsysWeb({ tarjetas }: { tarjetas: TarjetaInsight[] }) 
     return () => observer.disconnect();
   }, []);
 
+  // En móvil, la barra del navegador cambia la altura de las secciones
+  // con unidades dvh mientras el enlace nativo se desplaza a Contacto.
+  useEffect(() => {
+    const contact = contactSection.current;
+    if (!contact) return;
+
+    let stop: (() => void) | undefined;
+    function followContact(event: MouseEvent) {
+      if (
+        event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        !(event.target instanceof Element) ||
+        !event.target.closest('a[href="#contacto"]') ||
+        !window.matchMedia("(max-width: 1023px)").matches
+      ) return;
+
+      stop?.();
+      const controller = new AbortController();
+      const options = { passive: true, signal: controller.signal };
+      let idle: number;
+      const limit = window.setTimeout(() => stop?.(), 3000);
+      stop = () => {
+        controller.abort();
+        window.clearTimeout(idle);
+        window.clearTimeout(limit);
+      };
+
+      const align = () => {
+        if (!contact || location.hash !== "#contacto" || contact.querySelector("form :focus")) return;
+        const margin = parseFloat(getComputedStyle(contact).scrollMarginTop);
+        const offset = contact.getBoundingClientRect().top - margin;
+        if (Math.abs(offset) > 1) window.scrollBy({ top: offset, behavior: "instant" });
+      };
+      const settle = () => {
+        window.clearTimeout(idle);
+        idle = window.setTimeout(align, 140);
+      };
+
+      // Respetar de inmediato un nuevo gesto, el teclado y la edición del formulario.
+      for (const type of ["pointerdown", "touchstart", "wheel", "keydown"]) {
+        window.addEventListener(type, stop, options);
+      }
+      window.addEventListener("scroll", settle, options);
+      window.addEventListener("resize", settle, options);
+      window.visualViewport?.addEventListener("resize", settle, options);
+      document.addEventListener("scrollend", align, options);
+      settle();
+    }
+
+    document.addEventListener("click", followContact);
+    return () => {
+      document.removeEventListener("click", followContact);
+      stop?.();
+    };
+  }, []);
+
   // El carrusel avanza solo mientras está en pantalla y la pestaña está activa.
   useEffect(() => {
     const container = scrollRef.current;
