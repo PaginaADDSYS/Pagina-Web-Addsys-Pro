@@ -9,7 +9,7 @@ import ContactForm from "@/components/ContactForm";
 
 import WaterScene from "@/components/WaterScene";
 import HomeWaterProjects from "@/components/HomeWaterProjects";
-import SanitaryApproach, { coverageDescription, coverageTitle } from "@/components/SanitaryApproach";
+import SanitaryApproach, { ContactPanel } from "@/components/SanitaryApproach";
 import ServiceCard from "@/components/ServiceCard";
 import { diagnosticService, newProjectService, operatingServices, projectServices } from "@/data/services";
 
@@ -19,10 +19,12 @@ export default function AddsysWeb() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const heroSection = useRef<HTMLElement>(null);
+  const approachSection = useRef<HTMLDivElement>(null);
   const contactSection = useRef<HTMLElement>(null);
   const projectsSection = useRef<HTMLElement>(null);
   const insightsSection = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(true);
+  const [approachInView, setApproachInView] = useState(false);
   const [contactInView, setContactInView] = useState(false);
   const [projectsInView, setProjectsInView] = useState(false);
   const [insightsInView, setInsightsInView] = useState(false);
@@ -35,6 +37,7 @@ export default function AddsysWeb() {
   useEffect(() => {
     const hero = heroSection.current;
     const contact = contactSection.current;
+    const approach = approachSection.current;
     const projects = projectsSection.current;
     const insights = insightsSection.current;
     if (!hero || !contact) return;
@@ -42,6 +45,7 @@ export default function AddsysWeb() {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.target === hero) setHeroInView(entry.isIntersecting);
+        if (entry.target === approach) setApproachInView(entry.isIntersecting);
         if (entry.target === contact) setContactInView(entry.isIntersecting);
         if (entry.target === projects) setProjectsInView(entry.isIntersecting);
         if (entry.target === insights) setInsightsInView(entry.isIntersecting);
@@ -49,6 +53,7 @@ export default function AddsysWeb() {
     });
     observer.observe(hero);
     observer.observe(contact);
+    if (approach) observer.observe(approach);
     if (projects) observer.observe(projects);
     if (insights) observer.observe(insights);
     return () => observer.disconnect();
@@ -757,54 +762,18 @@ export default function AddsysWeb() {
         </div>
       </section>
 
-      <SanitaryApproach onConsult={selectDiagnostic} />
+      <div ref={approachSection}>
+        <SanitaryApproach onConsult={selectDiagnostic} />
+      </div>
 
       <ADDSYSInsights sectionRef={insightsSection} />
 
-      {/* CONTACTO */}
-      <section
-        id="contacto"
-        ref={contactSection}
-        tabIndex={-1}
-        className="scroll-mt-20 bg-slate-900 py-5 text-white max-md:min-h-[calc(100dvh_-_5rem)] md:py-24 lg:min-h-[calc(100dvh_-_5rem)] lg:py-7"
+      <ContactPanel
+        sectionRef={contactSection}
+        whatsapp={"https://api.whatsapp.com/send?phone=" + whatsappNumber + "&text=" + whatsappMessage}
       >
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="mx-auto grid max-w-6xl items-start gap-3 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-x-12 md:gap-y-0">
-            <div className="md:col-start-1 md:row-start-1">
-              <h2 className="text-2xl font-bold md:text-4xl">
-                Cuéntanos qué necesitas resolver
-              </h2>
-
-              <p className="mt-4 hidden leading-8 text-slate-300 md:block">
-                Si tienes una falla en una instalación en uso o necesitas cotizar una obra, envíanos los antecedentes para orientar la consulta.
-              </p>
-            </div>
-
-            <div className="min-w-0 rounded-[20px] bg-white p-4 text-gray-800 shadow-[0_8px_32px_rgba(0,0,0,0.06)] md:col-start-2 md:row-span-2 md:row-start-1 md:p-8 lg:p-6">
-              <h3 className="mb-4 hidden text-xl font-semibold md:block lg:mb-3">Solicitar contacto</h3>
-
-              <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
-            </div>
-
-            <div className="mt-1 md:col-start-1 md:row-start-2 md:mt-6">
-              <p className="font-medium">{coverageTitle}</p>
-              <p className="mt-1 text-sm leading-6 text-slate-300">{coverageDescription}</p>
-
-              <div className="mt-3 md:mt-8">
-                <a
-                  href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center rounded-2xl bg-green-500 px-6 py-3 font-medium text-green-950 transition hover:bg-green-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Escribir por WhatsApp
-                </a>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+        <ContactForm selectedService={selectedService} onServiceChange={setSelectedService} />
+      </ContactPanel>
 
       <footer className="border-t border-slate-200 bg-white py-12">
         <div className="max-w-7xl mx-auto px-6">
@@ -889,7 +858,7 @@ export default function AddsysWeb() {
         href={`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${whatsappMessage}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView || projectsInView || insightsInView ? "max-md:invisible" : ""}`}
+        className={`fixed bottom-6 right-6 z-50 rounded-full bg-green-500 px-5 py-3 text-white shadow-lg transition hover:bg-green-600 ${heroInView ? "invisible lg:visible" : ""} ${contactInView || approachInView ? "invisible" : projectsInView || insightsInView ? "max-md:invisible" : ""}`}
       >
         WhatsApp
       </a>

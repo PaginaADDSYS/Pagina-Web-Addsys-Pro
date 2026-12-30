@@ -1,0 +1,235 @@
+.enfoque, .contacto {
+  --header: calc(5rem + 1px);
+  --sky: #036b9e;
+  --dim: #3d566d;
+  --shadow: 0 14px 42px -14px #164e752e, 0 2px 6px #124b6810;
+  position: relative;
+  min-height: calc(100dvh - var(--header));
+  scroll-margin-top: var(--header);
+  display: flex;
+  align-items: center;
+  color: #10273f;
+  background: radial-gradient(ellipse 42% 70% at 12% 22%, #0ea5e911, transparent),
+    radial-gradient(ellipse 45% 64% at 92% 23%, #38bdf812, transparent);
+}
+.interior { width: min(100%,1232px); margin: 0 auto; padding: clamp(14px, 7dvh - 33px, 60px) 32px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(36px,6vw,92px); align-items: center; }
+.entrada { grid-area: 1/1; min-width: 0; }
+.kicker { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #036895; letter-spacing: .125em; text-transform: uppercase; margin-bottom: 18px; }
+.kicker svg { color: #029dd7; }
+.entrada h2 { font-size: clamp(36px,3.58vw,52px); line-height: 1.07; font-weight: 700; letter-spacing: -.04em; text-wrap: balance; max-width: 560px; }
+.entrada h2 em { font-style: normal; color: var(--sky); }
+.bajada { line-height: 1.55; font-size: 18px; margin-top: 20px; max-width: 500px; color: var(--dim); text-wrap: pretty; }
+.breve { display: none; }
+.fallas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 24px; }
+.fallas li { display: flex; gap: 10px; align-items: center; font-size: 15px; color: #143b54; line-height: 1.35; font-weight: 500; }
+.interior svg { flex-shrink: 0; }
+.fallas svg, .zona svg, .solicitud h3 svg { color: #047eb2; }
+.acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 30px; grid-area: 2/1; }
+.consulta, .whats, .solicitud form button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 14px; font-weight: 600; min-height: 50px; border-radius: 13px; background: #036d9f; color: white; padding: 12px 20px; text-align: center;
+  transition: background-color .2s,box-shadow .2s;
+}
+.consulta:hover, .solicitud form button:hover { background: #075680; box-shadow: 0 7px 15px #0076ad2b; }
+.interior a:focus-visible, .solicitud button:focus-visible { outline: 3px solid #036895; outline-offset: 3px; }
+.lectura { color: #00537f; display: inline-flex; gap: 6px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; align-items: center; line-height: 1.5; text-decoration-color: #6aa7c2; }
+.zona { display: flex; align-items: center; gap: 15px; }
+.zona strong { display: block; font-size: 16px; color: #11324b; }
+.zona span { display: block; color: #354f68; font-size: 14px; line-height: 1.45; margin-top: 3px; }
+.enfoque .zona { margin-top: clamp(24px,6dvh,64px); padding: 16px 24px; background: #ffffffc4; border: 1px solid #d2e7ef; border-radius: 16px; scroll-margin-top: var(--header); }
+.enfoque .zona div { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.pasos h3, .solicitud h3 { font-size: 20px; letter-spacing: -.02em; line-height: 1.22; font-weight: 700; }
+.pasos p { color: var(--dim); font-size: 16px; line-height: 1.55; margin-top: 6px; text-wrap: pretty; }
+.pasos { padding: clamp(25px,2.6vw,40px); background: #ffffffed; border: 1px solid #c9e4ef; border-radius: 24px; box-shadow: var(--shadow); grid-area: 1/2/3/3; min-width: 0; }
+.pasos li { display: grid; grid-template-columns: 46px 1fr; gap: 18px; position: relative; }
+.pasos li:not(:last-child) { padding-bottom: 30px; }
+.pasos li:not(:last-child)::before { content: ""; position: absolute; left: 22px; top: 43px; bottom: -3px; width: 2px; background: linear-gradient(#93ddf7,#0396c7,#b9e7f7); }
+.pasos li > span { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #036895; background: #e5f6fc; border: 1px solid #9cdaf4; font-size: 16px; font-weight: 700; }
+.pasos li:first-child > span { background: #0076aa; color: white; border-color: #0076aa; }
+.pasos h3 { margin-top: 3px; }
+.contacto:focus { outline: none; }
+.contacto .interior { max-width: 1120px; }
+.contacto .entrada { text-align: center; }
+.contacto .entrada h2 { font-size: clamp(35px,3.4vw,50px); margin: auto; max-width: 100%; }
+.contacto .kicker { justify-content: center; }
+.contacto .bajada { margin: 14px auto 0; max-width: 830px; }
+.ficha { display: grid; grid-template-columns: 1fr min(34vw,365px); margin-top: 30px; border-radius: 23px; overflow: hidden; border: 1px solid #bddbe9; box-shadow: var(--shadow); }
+.solicitud { padding: 28px 32px; background: #fffffff7; min-width: 0; }
+.solicitud h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 21px; }
+.solicitud form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.solicitud label { font-weight: 600; color: #213d54; }
+.solicitud input, .solicitud select, .solicitud textarea { border-radius: 11px; background: #fff; min-width: 0; min-height: 44px; padding: 10px 12px; color: #162f46; }
+.solicitud textarea { min-height: 90px; height: 104px; }
+.solicitud form button { width: 100%; }
+.solicitud form p { color: #4b6176; }
+.canal { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: linear-gradient(145deg,#e5f8ffe8,#b6eaff80); padding: 32px; }
+.canal .zona { flex-direction: column; align-items: flex-start; }
+.canal .zona svg { width: 34px; height: 34px; }
+.canal strong { font-size: 25px; line-height: 1.18; letter-spacing: -.02em; }
+.canal .zona span { margin-top: 14px; font-size: 16px; color: #223e57; }
+.whats { gap: 10px; background: #20cd69; color: #062d1c; margin-top: 26px; }
+.whats:hover { background: #44df83; }
+@media (prefers-reduced-motion:no-preference) {
+  .consulta svg { transition: transform .25s; }
+  .consulta:hover svg { transform: translateX(3px); }
+  .enfoque:target .pasos li > span { animation: paso .48s ease-out backwards; }
+  .enfoque:target .pasos li:nth-child(2) > span { animation-delay: .13s; }
+  .enfoque:target .pasos li:nth-child(3) > span { animation-delay: .26s; }
+  @keyframes paso { from { opacity: .35; transform: scale(.8); } to { opacity: 1; transform: none; } }
+}
+@media (max-width:1100px), (max-height:810px) {
+  .interior { padding: 14px 24px; }
+  .duo { column-gap: 30px; }
+  .kicker { margin-bottom: 10px; }
+  .entrada h2, .contacto .entrada h2 { font-size: clamp(32px,3.6vw,42px); }
+  .bajada, .contacto .bajada { font-size: 16px; margin-top: 12px; }
+  .fallas { gap: 10px 8px; margin-top: 17px; }
+  .fallas li { font-size: 14px; gap: 7px; }
+  .acciones { gap: 10px; margin-top: 22px; }
+  .pasos { padding: 24px; }
+  .pasos p { font-size: 15px; line-height: 1.45; }
+  .pasos li:not(:last-child) { padding-bottom: 19px; }
+  .enfoque .zona { margin-top: 26px; padding: 12px 18px; }
+  .enfoque .zona div { gap: 0 14px; }
+  .ficha { margin-top: 19px; }
+  .solicitud, .canal { padding: 19px 22px; }
+  .solicitud h3 { margin-bottom: 13px; }
+  .solicitud form { gap: 11px; }
+  .solicitud textarea { min-height: 80px; height: 86px; }
+  .solicitud form button, .whats { min-height: 46px; padding: 10px 16px; }
+}
+@media (min-width:760px) and (max-height:670px) {
+  .interior { padding-block: 9px; }
+  .contacto .bajada { display: none; }
+  .enfoque .zona, .ficha { margin-top: 14px; }
+  .pasos { padding: 17px; }
+  .pasos li:not(:last-child) { padding-bottom: 12px; }
+  .solicitud { padding-block: 13px; }
+  .solicitud h3 { display: none; }
+  .solicitud form { gap: 7px; }
+}
+
+@media (max-width:759px) {
+  .interior { padding: 12px 16px; }
+  .enfoque .interior, .contacto .interior { max-width: 570px; }
+  .duo { display: flex; flex-direction: column; align-items: stretch; }
+  .kicker { font-size: 12px; gap: 8px; margin-bottom: 8px; }
+  .kicker svg { width: 21px; height: 21px; }
+  .entrada h2, .contacto .entrada h2 { font-size: clamp(28px,7.4vw,34px); line-height: 1.08; }
+  .bajada { font-size: 15px; line-height: 1.38; margin-top: 10px; }
+  .fallas { grid-template-columns: 1fr 1.04fr; gap: 8px 6px; margin-top: 14px; }
+  .fallas li { font-size: 13px; gap: 6px; }
+  .fallas svg { width: 19px; height: 19px; }
+  .pasos { margin-top: 17px; padding: 16px; border-radius: 19px; background: linear-gradient(120deg,#ffffffde,#ffffffbf); border-color: #bddfea; }
+  .pasos li { grid-template-columns: 32px 1fr; gap: 11px; }
+  .pasos li:not(:last-child) { padding-bottom: 13px; }
+  .pasos li:not(:last-child)::before { left: 15px; top: 30px; }
+  .pasos li > span { width: 32px; height: 32px; font-size: 13px; }
+  .pasos h3 { font-size: 16px; margin-top: 1px; }
+  .pasos p { font-size: 14px; line-height: 1.4; margin-top: 3px; color: #263f54; }
+  .acciones { gap: 9px; margin-top: 16px; align-items: center; }
+  .consulta { width: 100%; font-size: 15px; min-height: 46px; padding: 10px; }
+  .lectura { font-size: 13px; text-align: center; }
+  .enfoque .zona { margin-top: 14px; background: #ffffffdc; padding: 12px; }
+  .zona, .canal .zona { gap: 9px; flex-direction: row; align-items: flex-start; }
+  .enfoque .zona div { display: block; }
+  .zona svg, .canal .zona svg { width: 21px; height: 21px; }
+  .zona strong, .canal .zona strong { font-size: 15px; line-height: 1.3; }
+  .zona span, .canal .zona span { font-size: 14px; line-height: 1.4; margin-top: 4px; }
+  .contacto .bajada, .solicitud h3 { display: none; }
+  .ficha { display: block; margin-top: 20px; border-radius: 18px; }
+  .solicitud { padding: 16px; background: #ffffffd9; }
+  .solicitud form { gap: 11px; }
+  .solicitud input, .solicitud select, .solicitud textarea { padding: 9px; font-size: 16px; }
+  .solicitud textarea { height: 86px; min-height: 86px; }
+  .canal { padding: 18px; }
+  .whats { font-size: 15px; margin-top: 15px; width: 100%; }
+}
+@media (max-width:759px) and (max-height:830px), (max-width:384px) {
+  .largo { display: none; }
+  .breve { display: inline; }
+  .interior { padding: 10px 14px; }
+  .entrada h2, .contacto .entrada h2 { font-size: clamp(25px,7.1vw,29px); }
+  .fallas li { font-size: 13px; gap: 5px; }
+  .pasos { padding: 15px 14px; }
+  .pasos p { line-height: 1.34; }
+  .enfoque .zona { padding: 10px; }
+  .zona span, .canal .zona span { font-size: 13px; line-height: 1.32; }
+  .ficha { margin-top: 14px; }
+  .solicitud, .canal { padding: 13px; }
+  .solicitud form { gap: 9px; }
+  .solicitud textarea { height: 76px; min-height: 68px; }
+  .whats { margin-top: 12px; }
+}
+@media (max-width:759px) and (max-height:738px), (max-width:348px) {
+  .interior { padding: 7px 12px; }
+  .kicker { margin-bottom: 5px; }
+  .kicker svg { height: 17px; }
+  .entrada h2, .contacto .entrada h2 { font-size: 25px; }
+  .bajada { font-size: 14px; margin-top: 7px; line-height: 1.28; }
+  .fallas { margin-top: 8px; gap: 5px; }
+  .fallas svg { width: 16px; height: 16px; }
+  .fallas li { font-size: 12.5px; }
+  .pasos { margin-top: 10px; padding: 11px; border-radius: 14px; }
+  .pasos li { grid-template-columns: 28px 1fr; gap: 9px; }
+  .pasos li > span { width: 28px; height: 28px; font-size: 12px; }
+  .pasos li:not(:last-child) { padding-bottom: 9px; }
+  .pasos li:not(:last-child)::before { left: 13px; top: 27px; }
+  .pasos h3 { font-size: 15px; margin-top: 0; }
+  .pasos p { font-size: 13.5px; line-height: 1.3; margin-top: 2px; text-wrap: wrap; }
+  .acciones { gap: 6px; margin-top: 10px; }
+  .consulta, .whats, .solicitud form button { min-height: 44px; padding: 8px 10px; font-size: 14px; }
+  .enfoque .zona { margin-top: 9px; padding: 8px; border-radius: 12px; }
+  .zona strong, .canal .zona strong { font-size: 14px; }
+  .zona span, .canal .zona span { margin-top: 2px; }
+  .ficha { margin-top: 10px; border-radius: 14px; }
+  .solicitud, .canal { padding: 10px; }
+  .solicitud form { gap: 6px 9px; }
+  .solicitud form > div { gap: 3px; }
+  .solicitud form p, .solicitud label { font-size: 13px; line-height: 1.3; }
+  .solicitud input, .solicitud select { min-height: 44px; padding-block: 6px; }
+  .solicitud select { padding-inline: 6px 0; letter-spacing: -.025em; }
+  .solicitud textarea { height: 62px; min-height: 62px; }
+  .whats { margin-top: 8px; }
+}
+@media (max-width:759px) and (max-height:638px), (max-width:352px) and (max-height:684px) {
+  .interior { padding: 4px 10px; }
+  .kicker { margin-bottom: 3px; font-size: 11px; }
+  .entrada h2, .contacto .entrada h2 { font-size: 23px; }
+  .bajada { font-size: 13px; margin-top: 5px; }
+  .fallas { margin-top: 6px; }
+  .fallas li { font-size: 12px; }
+  .pasos { padding: 9px; margin-top: 7px; }
+  .pasos li:not(:last-child) { padding-bottom: 6px; }
+  .pasos p { font-size: 13px; line-height: 1.23; }
+  .acciones { gap: 4px; margin-top: 7px; }
+  .zona span, .canal .zona span { font-size: 12px; line-height: 1.25; }
+  .zona strong, .canal .zona strong { font-size: 13px; }
+  .enfoque .zona { margin-top: 6px; padding: 6px 8px; }
+  .solicitud, .canal { padding: 7px 9px; }
+  .solicitud form { gap: 5px 8px; }
+  .solicitud form > div { gap: 2px; }
+  .solicitud textarea { height: 50px; min-height: 50px; padding-block: 4px; }
+  .whats { margin-top: 5px; }
+  .ficha { margin-top: 6px; }
+  .canal .zona { gap: 5px; }
+  .canal .zona svg { width: 16px; height: 16px; }
+  .canal .zona span { font-size: 12px; margin-top: 0; }
+}
+@media (max-width:759px) and (max-height:584px) {
+  .contacto .kicker { display: none; }
+  .contacto .entrada h2 { font-size: 22px; }
+}
+@media (max-width:349px) {
+  .solicitud select { padding-inline: 4px 0; letter-spacing: -.045em; }
+}
+@media (min-width:760px) and (max-width:1010px) and (max-height:740px) {
+  .interior { padding: 10px 18px; }
+  .pasos { padding: 15px; }
+  .pasos li { grid-template-columns: 46px 1fr; gap: 10px; }
+  .pasos p { line-height: 1.36; font-size: 14px; }
+  .enfoque .zona { margin-top: 12px; }
+  .contacto .bajada { display: none; }
+  .canal { padding: 16px; }
+  .whats { font-size: 14px; padding-inline: 10px; }
+}
